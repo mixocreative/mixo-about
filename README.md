@@ -4,9 +4,9 @@ The Mixo Creative About dialog that every Mixo app shows: the studio, the founde
 and the open tools on GitHub. Apps load it live from GitHub Pages, so **an edit here reaches every app without
 touching them** (Pages caches for about 10 minutes).
 
-Preview: <https://mixocreative.github.io/mixo-about/?app=mixoteratw&lang=zh-Hant> (`app` and `lang` optional).
+Preview: <https://mixocreative.github.io/mixo-about/?app=mixoterra&lang=zh-Hant> (`app` and `lang` optional).
 
-Used by: mixoTeraTW (`mixocreative/mixoTeraTW`), Mixo Swatch (`mixocreative/mixoswatch`).
+Used by: mixoTerra (`mixocreative/mixoTerra`), Mixo Swatch (`mixocreative/mixoswatch`).
 
 ## Add it to a project (5 minutes)
 
@@ -107,7 +107,7 @@ python -m http.server 8799   # then open http://localhost:8799/?app=mixoswatch&l
 ```
 
 Apps can test against a local checkout before publishing by routing
-`https://mixocreative.github.io/mixo-about/**` to these files. Playwright (mixoTeraTW's `tests/browser_smoke.py`
+`https://mixocreative.github.io/mixo-about/**` to these files. Playwright (mixoTerra's `tests/browser_smoke.py`
 does this):
 
 ```python
