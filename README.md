@@ -4,12 +4,12 @@ The Mixo Creative About dialog that every Mixo app shows: the studio, the founde
 and the open tools on GitHub. Apps load it live from GitHub Pages, so **an edit here reaches every app without
 touching them** (Pages caches for about 10 minutes).
 
-Preview: <https://mixocreative.github.io/mixo-about/?app=mixofield&lang=zh-Hant> (`app` and `lang` optional).
+Preview: <https://mixocreative.github.io/mixo-about/?app=mixoteratw&lang=zh-Hant> (`app` and `lang` optional).
 
 ## Use it in an app
 
 ```html
-<mixo-about app="mixofield" open-on-launch></mixo-about>
+<mixo-about app="mixoteratw" open-on-launch></mixo-about>
 <script type="module" src="https://mixocreative.github.io/mixo-about/about.js"></script>
 ```
 
@@ -22,7 +22,7 @@ Preview: <https://mixocreative.github.io/mixo-about/?app=mixofield&lang=zh-Hant>
   else from the app reaches it: it draws in a shadow root.
 - If it cannot load (offline, blocked), the app is unaffected; there is just no dialog.
 
-Used by: Mixo Field (`mixocreative/mixofield`), Mixo Swatch (`mixocreative/mixoswatch`).
+Used by: mixoTeraTW (`mixocreative/mixoTeraTW`), Mixo Swatch (`mixocreative/mixoswatch`).
 
 ## Change it
 
@@ -42,7 +42,7 @@ python -m http.server 8799   # then open http://localhost:8799/?app=mixoswatch&l
 ```
 
 Apps can test against a local checkout before publishing by routing
-`https://mixocreative.github.io/mixo-about/**` to these files (Mixo Field's `tests/browser_smoke.py` does).
+`https://mixocreative.github.io/mixo-about/**` to these files (mixoTeraTW's `tests/browser_smoke.py` does).
 
 ## Trust
 

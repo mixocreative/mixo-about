@@ -1,7 +1,7 @@
 // <mixo-about>: the Mixo Creative About dialog every Mixo app shows, loaded live from this repository so one edit
 // here (content.json, or this file) reaches every app without touching them. See README.md for how an app uses it.
 //
-//   <mixo-about app="mixofield" open-on-launch></mixo-about>
+//   <mixo-about app="mixoteratw" open-on-launch></mixo-about>
 //   <script type="module" src="https://mixocreative.github.io/mixo-about/about.js"></script>
 //   … any button: document.querySelector('mixo-about').open()
 //

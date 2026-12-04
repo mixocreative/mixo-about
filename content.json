@@ -49,11 +49,11 @@
   "ja": "このツール"
  },
  "apps": {
-  "mixofield": {
+  "mixoteratw": {
    "line": {
-    "en": "<b>Mixo Field</b> — cut any piece of Taiwan from a live 3D map, with terrain, buildings, roads, water and landmarks from open data, and print it.",
-    "zh-Hant": "<b>Mixo Field</b>——在即時 3D 地圖上裁下台灣任何一角，地形、建築、道路、水域與地標都來自開放資料，直接列印。",
-    "ja": "<b>Mixo Field</b>——ライブ3D地図から台湾のどこでも切り抜き、オープンデータの地形・建物・道路・水域・ランドマークごと、そのまま印刷。"
+    "en": "<b>mixoTeraTW</b> — cut any piece of Taiwan from a live 3D map, with terrain, buildings, roads, water and landmarks from open data, and print it.",
+    "zh-Hant": "<b>mixoTeraTW</b>——在即時 3D 地圖上裁下台灣任何一角，地形、建築、道路、水域與地標都來自開放資料，直接列印。",
+    "ja": "<b>mixoTeraTW</b>——ライブ3D地図から台湾のどこでも切り抜き、オープンデータの地形・建物・道路・水域・ランドマークごと、そのまま印刷。"
    },
    "links": []
   },
