@@ -54,7 +54,8 @@ a { color: var(--accent); text-underline-offset: 3px; }
 }
 .badge-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; width: 100%; }
 .badge-list img { display: block; height: 90px; width: auto; max-width: 100%; object-fit: contain; }
-.profile { display: grid; grid-template-columns: 96px minmax(0, 1fr) 150px; align-items: center; gap: 16px; }
+.profile { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: start; gap: 12px 16px; }
+.profile-visual { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .profile .portrait { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
 .profile .eyebrow { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .06em; }
 .profile h3 { font-size: 16px; }
@@ -62,9 +63,15 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .profile .points { margin: 8px 0 0; padding-left: 17px; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .profile .points li { overflow-wrap: anywhere; }
 .profile .points li + li { margin-top: 3px; }
-.profile .signature { display: block; width: 150px; height: auto; }
+.profile .signature { display: block; width: 96px; height: auto; }
 .strengths { background: var(--panel); }
-.strengths h3 { margin-bottom: 12px; }
+.strengths summary { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; list-style: none; }
+.strengths summary::-webkit-details-marker { display: none; }
+.strengths summary .icon { transition: transform .15s ease; }
+.strengths details[open] summary .icon { transform: rotate(90deg); }
+.strengths summary h3 { display: flex; align-items: center; flex: 1; gap: 12px; margin: 0; }
+.strengths summary h3::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+.strengths .strength-grid { margin-top: 12px; }
 .strength-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .strength-card { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .strength-card .marks { display: flex; align-items: center; gap: 2px; }
@@ -123,7 +130,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
   .cards, .strength-grid, .tools ul { grid-template-columns: 1fr; }
   .profile { grid-template-columns: 76px minmax(0, 1fr); }
   .profile .portrait { width: 76px; height: 76px; }
-  .profile .signature { grid-column: 2; width: min(150px, 100%); }
+  .profile .signature { width: 76px; }
   .badge-list img { height: 82px; }
 }
 `;
@@ -234,23 +241,25 @@ class MixoAbout extends HTMLElement {
         el('div', { className: 'hero-title' }, el('img', { src: new URL(c.logo, BASE).href, alt: '' }),
           studioTitle(t(c.name)), close),
         el('p', { textContent: t(c.hero) })),
-      el('section', { className: 'profile' },
-        el('img', { className: 'portrait', src: new URL(c.profile.photo, BASE).href, alt: c.profile.name }),
-        el('div', {}, el('p', { className: 'eyebrow', textContent: t(c.profile.heading) }), el('h3', { textContent: c.profile.name }),
-          el('p', { className: 'role', textContent: t(c.profile.role) }),
-          el('ul', { className: 'points' }, ...c.profile.points.map((point) => el('li', { textContent: t(point) })))),
-        el('img', { className: 'signature', src: new URL(c.profile.signature, BASE).href, alt: '' })),
       ...(socials.length ? [socialNav] : []),
       el('section', { className: 'badges' },
         el('div', { className: 'badge-list' }, ...c.badges.map((b) => el('img', {
           src: new URL(b.src, BASE).href, alt: t(b.label), title: t(b.label)
         })))),
       el('section', { className: 'strengths' },
-        el('h3', { textContent: t(c.strengths.title) }),
-        el('div', { className: 'strength-grid' }, ...c.strengths.items.map((item) =>
-          el('div', { className: 'strength-card' },
-            el('div', { className: `marks${item.images.length > 1 ? ' paired' : ''}` }, ...item.images.map((src) => el('img', { src: new URL(src, BASE).href, alt: '' }))),
-            el('div', {}, el('h4', { textContent: t(item.title) }), el('p', { textContent: t(item.body) })))))),
+        el('details', {},
+          el('summary', {}, icon('chevron'), el('h3', { textContent: t(c.strengths.title) })),
+          el('section', { className: 'profile' },
+            el('div', { className: 'profile-visual' },
+              el('img', { className: 'portrait', src: new URL(c.profile.photo, BASE).href, alt: c.profile.name }),
+              el('img', { className: 'signature', src: new URL(c.profile.signature, BASE).href, alt: '' })),
+            el('div', {}, el('p', { className: 'eyebrow', textContent: t(c.profile.heading) }), el('h3', { textContent: c.profile.name }),
+              el('p', { className: 'role', textContent: t(c.profile.role) }),
+              el('ul', { className: 'points' }, ...c.profile.points.map((point) => el('li', { textContent: t(point) }))))),
+          el('div', { className: 'strength-grid' }, ...c.strengths.items.map((item) =>
+            el('div', { className: 'strength-card' },
+              el('div', { className: `marks${item.images.length > 1 ? ' paired' : ''}` }, ...item.images.map((src) => el('img', { src: new URL(src, BASE).href, alt: '' }))),
+              el('div', {}, el('h4', { textContent: t(item.title) }), el('p', { textContent: t(item.body) }))))))),
       el('section', { className: 'work' },
         el('div', { className: 'work-head' }, el('h3', { textContent: t(c.work.title) }),
           ...(primary ? [Object.assign(link(primary.href, t(primary.label)), { className: 'primary' })] : [])),

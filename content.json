@@ -42,9 +42,14 @@
     "en": "3D Form Design",
     "zh-Hant": "3D 塑形設計",
     "ja": "3D造形デザイン"
+   },
+   {
+    "en": "Illustrator",
+    "zh-Hant": "插畫師",
+    "ja": "イラストレーター"
    }
   ],
-  "photo": "assets/adrian_edited.jpg",
+  "photo": "assets/adrian-profile.png",
   "signature": "assets/signature.svg"
  },
  "badges": [
