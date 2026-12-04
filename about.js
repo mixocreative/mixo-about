@@ -29,8 +29,8 @@ section { padding: 14px 20px; border-bottom: 1px solid #dcd7cd; }
 .tag { margin: 0; color: #8a847a; font-size: 11px; }
 .close { margin-left: auto; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 2px; background: transparent; color: #3b3631; cursor: pointer; font: 14px/1 system-ui, sans-serif; }
 .close:hover { background: #ebe8e1; }
-.hero h1 { margin: 0; font-size: 21px; font-weight: 500; line-height: 1.4; letter-spacing: -.005em; }
-.hero p { margin: 6px 0 0; color: #8a847a; }
+.hero .line { margin: 0; font-size: 21px; font-weight: 500; line-height: 1.4; letter-spacing: -.005em; }
+.hero p:not(.line) { margin: 6px 0 0; color: #8a847a; }
 .founder { background: #f7efeb; }
 .founder p { margin: 0 0 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -56,7 +56,7 @@ li { padding: 5px 0; border-bottom: 1px solid #ebe8e1; }
 li a { display: block; color: #3b3631; font-weight: 700; text-decoration: none; } li a:hover { color: #7f0019; }
 li span { color: #8a847a; font-size: 11px; }
 .foot { margin: 0; padding: 8px 20px; background: #f7efeb; color: #8a847a; font-size: 10.5px; }
-@media (max-width: 520px) { .cards, ul { grid-template-columns: 1fr; } .hero h1 { font-size: 18px; } }
+@media (max-width: 520px) { .cards, ul { grid-template-columns: 1fr; } .hero .line { font-size: 18px; } }
 `;
 
 const el = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
@@ -107,7 +107,7 @@ class MixoAbout extends HTMLElement {
     this.#dialog.replaceChildren(
       el('section', { className: 'head' }, el('img', { src: new URL(c.logo, BASE).href, alt: '' }),
         el('div', {}, el('h2', { id: 'title', textContent: t(c.name) }), el('p', { className: 'tag', textContent: t(c.tagline) })), close),
-      el('section', { className: 'hero' }, el('h1', { textContent: t(c.hero) }), el('p', { textContent: t(c.intro) })),
+      el('section', { className: 'hero' }, el('p', { className: 'line', textContent: t(c.hero) }), el('p', { textContent: t(c.intro) })),
       el('section', { className: 'founder' }, el('p', { textContent: t(c.founder) }),
         el('div', { className: 'chips' }, ...c.badges.map((b) => el('span', { className: 'chip' }, el('img', { src: new URL(b.src, BASE).href, alt: '' }), t(b.label))))),
       ...(app ? [el('section', {}, el('div', { className: 'tool' }, el('span', { textContent: t(c.thisTool) }), el('span', {}, ...rich(t(app.line)))),
