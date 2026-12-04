@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mixo About</title>
+  <style>body { margin: 0; padding: 24px; background: #f4f2ed; color: #3b3631; font: 13px/1.6 system-ui, sans-serif; } button, select { font: inherit; }</style>
+</head>
+<body>
+  <!-- Demo and preview of the shared dialog: ?app=mixofield or ?app=mixoswatch shows that app's line; ?lang= sets the language. -->
+  <h1>Mixo About</h1>
+  <p>The shared About dialog of Mixo apps. See <a href="https://github.com/mixocreative/mixo-about">README</a>.</p>
+  <p><button id="open" type="button">Open</button>
+    <select id="lang"><option value="en">EN</option><option value="zh-Hant">繁中</option><option value="ja">日本語</option></select></p>
+  <mixo-about open-on-launch></mixo-about>
+  <script type="module">
+    import './about.js';
+    const q = new URLSearchParams(location.search), about = document.querySelector('mixo-about'), lang = document.querySelector('#lang');
+    if (q.get('app')) about.setAttribute('app', q.get('app'));
+    lang.value = document.documentElement.lang = q.get('lang') || 'en';
+    lang.addEventListener('change', () => { document.documentElement.lang = lang.value; });
+    document.querySelector('#open').addEventListener('click', () => about.open());
+  </script>
+</body>
+</html>
