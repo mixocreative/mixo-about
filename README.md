@@ -1,41 +1,25 @@
 # Mixo About
 
-The Mixo Creative About dialog that every Mixo app shows: the studio, the founder, a call for projects and roles,
+The Mixo Creative About dialog that every Mixo app shows: the studio, Adrian's profile and experience, a contact link,
 and the open tools on GitHub. Apps load it live from GitHub Pages, so **an edit here reaches every app without
 touching them** (Pages caches for about 10 minutes).
 
-Preview: <https://mixocreative.github.io/mixo-about/?app=mixoterra&lang=zh-Hant> (`app` and `lang` optional).
+Preview: <https://mixocreative.github.io/mixo-about/?lang=zh-Hant> (`lang` optional).
 
 Used by: mixoTerra (`mixocreative/mixoTerra`), Mixo Swatch (`mixocreative/mixoswatch`).
 
 ## Add it to a project (5 minutes)
 
-1. **Give the app its entry** in this repo's `content.json` → `apps`. Skip this and the dialog still works, just
-   without a "This tool" line. The key is the `app` attribute you will use; every text in all three languages:
-
-   ```json
-   "apps": {
-     "myapp": {
-       "line":  { "en": "<b>My App</b> — what it does in one line.", "zh-Hant": "<b>My App</b>——…", "ja": "<b>My App</b>——…" },
-       "story": { "en": "Optional second line.", "zh-Hant": "…", "ja": "…" },
-       "links": [{ "href": "https://…/help", "label": { "en": "How to use ↗", "zh-Hant": "使用說明 ↗", "ja": "使い方 ↗" } }]
-     }
-   }
-   ```
-
-   `story` is optional, `links` may be `[]`. Run `node --test` (it fails on a missing language), commit, push.
-   Pages publishes in about a minute.
-
-2. **Put two lines in the app's page**, anywhere in `<body>`:
+1. **Put two lines in the app's page**, anywhere in `<body>`:
 
    ```html
-   <mixo-about app="myapp" open-on-launch></mixo-about>
+   <mixo-about open-on-launch></mixo-about>
    <script type="module" src="https://mixocreative.github.io/mixo-about/about.js"></script>
    ```
 
    Drop `open-on-launch` if it should only open on demand.
 
-3. **Open it from the app's logo or an About button:**
+2. **Open it from the app's logo or an About button:**
 
    ```js
    document.querySelector('#logo').addEventListener('click', () => document.querySelector('mixo-about')?.open?.());
@@ -43,13 +27,13 @@ Used by: mixoTerra (`mixocreative/mixoTerra`), Mixo Swatch (`mixocreative/mixosw
 
    The `?.` keeps the button harmless if the dialog could not load (offline, blocked).
 
-4. **Match the app's font** (optional; nothing else of the app's CSS reaches it):
+3. **Match the app's font** (optional; nothing else of the app's CSS reaches it):
 
    ```css
    mixo-about { --mixo-about-font: var(--font-sans); }
    ```
 
-5. **Add the project to "Used by"** above.
+4. **Add the project to "Used by"** above.
 
 No package, no build step, no copy of the files. Later edits to text, links, badges or layout happen here and reach
 the app by themselves.
@@ -58,7 +42,6 @@ the app by themselves.
 
 | | |
 |---|---|
-| `app="key"` | Picks the app's "This tool" line, optional story and extra buttons from `content.json` → `apps`. |
 | `open-on-launch` | Opens once the content has loaded. |
 | `el.open()` / `el.close()` | Open or close it. `open()` does nothing until the content has loaded. |
 | `el.isOpen` | `true` while it is open. |
@@ -71,13 +54,13 @@ the app by themselves.
 It is a standard custom element, so any framework renders it as a plain tag. Load `about.js` once (in
 `index.html`, or with a dynamic `import()`), then:
 
-- **React**: `<mixo-about app="myapp" open-on-launch />`, opened through a ref: `ref.current?.open?.()`. In
+- **React**: `<mixo-about open-on-launch />`, opened through a ref: `ref.current?.open?.()`. In
   TypeScript, declare the tag once:
   ```ts
-  declare global { namespace JSX { interface IntrinsicElements { 'mixo-about': { app?: string; 'open-on-launch'?: boolean; ref?: unknown } } } }
+  declare global { namespace JSX { interface IntrinsicElements { 'mixo-about': { 'open-on-launch'?: boolean; ref?: unknown } } } }
   ```
 - **Vue**: mark it as a custom element (`compilerOptions.isCustomElement: (tag) => tag === 'mixo-about'`), then
-  `<mixo-about app="myapp" open-on-launch ref="about" />` and `this.$refs.about.open()`.
+  `<mixo-about open-on-launch ref="about" />` and `this.$refs.about.open()`.
 - **Svelte / plain HTML**: use the tag as is.
 - **Electron / Tauri / any webview**: the same two lines work if the window may load
   `https://mixocreative.github.io` and `https://api.github.com`. An app that must run fully offline can vendor a copy
@@ -89,21 +72,19 @@ It is a standard custom element, so any framework renders it as a plain tag. Loa
 
 ## Change it
 
-- **Text, links, badges**: `content.json`. Every text is `{ "en", "zh-Hant", "ja" }`. Only `<b>…</b>` is markup;
-  anything else shows as typed.
+- **Text, links, badges**: `content.json`. Every translated text is `{ "en", "zh-Hant", "ja" }` and is shown as plain text.
+- **Profile and experience**: `profile` and `strengths` in `content.json` use the portrait, a tightly cropped signature SVG, and six gold credential images from the Mixoweb About page (`S:\ai\mixoweb\assets\img`). The signature also has a transparent PNG in `assets/`. Additional experience uses gold SVG icons. The Jewellery Institute, WSET, and Hong Kong Academy for Performing Arts marks are traced from Adrian's supplied logos; the Tencent mark is traced from [Tencent's media library](https://www.tencent.com/newsroom/media-resources/logos/). All assets live in `assets/` so the dialog and offline preview remain self-contained.
+- **Profile logos**: The Cults mark and wordmark are vector-traced from page 1 of [Cults' own presentation](https://files.cults3d.com/files/press/Cults-Presentation.pdf); Behance uses the [Simple Icons Behance mark](https://github.com/simple-icons/simple-icons/blob/develop/icons/behance.svg). Both SVG files are bundled in `assets/` and embedded in the offline preview.
 - **Open tools list**: read live from GitHub (public, not archived, newest activity first). A new public repository
   appears on its own. `github.curated` gives known ones a title and translated one-liner, and is the list shown when
   GitHub cannot be reached; `github.exclude` hides one. Forks only show when curated. Rules: `arsenal.js`.
-- **Look**: `about.js` (`STYLE`). Layout from the Stitch design "Mixo About"
-  (stitch.google.com/projects/18073740981031401882), in the Mixo app palette.
-- **Renaming an app**: rename its key under `apps` and its `app="…"` attribute together; until both are live the
-  app shows no "This tool" line, nothing worse.
+- **Look**: `about.js` (`STYLE`). The dialog uses a shadow root so host app styles do not affect it.
 
 ## Check
 
 ```sh
 node --test          # list rules, and every text present in all three languages
-python -m http.server 8799   # then open http://localhost:8799/?app=mixoswatch&lang=ja
+python -m http.server 8799   # then open http://localhost:8799/?lang=ja
 ```
 
 Apps can test against a local checkout before publishing by routing
@@ -120,3 +101,15 @@ Blocking the route instead (`route.abort()`) proves the app still runs without t
 ## Trust
 
 Every app that loads this runs `about.js` from here: only the owner should be able to push to this repository.
+
+## Standalone local preview
+
+Run `python build-preview.py` from the repository and open the generated
+HTML file whose path it prints. Each build gets a fresh timestamped URL as well as a content hash,
+so an in-app browser won't reuse a cached preview. It opens the studio introduction in Traditional
+Chinese by default. Close the dialog to change the language, or use
+`?lang=ja` for the Japanese preview. The file runs offline
+with the curated repository list and embedded artwork.
+
+Edit `about.js` for the modal layout and CSS, `content.json` for copy and links,
+and `index.html` for the preview page. Run the builder again after editing.

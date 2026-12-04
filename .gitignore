@@ -1,1 +1,4 @@
 node_modules/
+/mixo-about-preview*.html
+/graphify-out/
+__pycache__/

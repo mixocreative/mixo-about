@@ -10,20 +10,31 @@ const repo = (name, pushed, extra = {}) => ({ name, html_url: `https://github.co
 test('live repositories newest first, our translation over GitHub description', () => {
   const list = arsenal(content.github, 'zh-Hant', [repo('mixomesh', '2026-01-01'), repo('brand-new-tool', '2026-12-01')]);
   assert.deepEqual(list.map((i) => i.name), ['brand-new-tool', 'mixomesh']);
+  assert.deepEqual(list.map((i) => i.title), ['Brand New Tool', 'MixoMesh']);
   assert.equal(list[0].blurb, 'brand-new-tool from GitHub');
   assert.equal(list[1].blurb, content.github.curated.mixomesh['zh-Hant']);
 });
 
 test('excluded, archived, private and uncurated forks are left out; a curated fork stays', () => {
-  const list = arsenal(content.github, 'en', [repo('pussnpooch', '2026-01-01'), repo('old', '2026-01-01', { archived: true }),
-    repo('secret', '2026-01-01', { private: true }), repo('someone-elses', '2026-01-01', { fork: true }), repo('claude-pstack-setup', '2026-01-01', { fork: true })]);
-  assert.deepEqual(list.map((i) => i.name), ['claude-pstack-setup']);
+  const github = { ...content.github, curated: { ...content.github.curated, 'maintained-fork': { en: 'Maintained fork' } } };
+  const list = arsenal(github, 'en', [repo('pussnpooch', '2026-01-01'), repo('old', '2026-01-01', { archived: true }),
+    repo('secret', '2026-01-01', { private: true }), repo('someone-elses', '2026-01-01', { fork: true }), repo('maintained-fork', '2026-01-01', { fork: true })]);
+  assert.deepEqual(list.map((i) => i.name), ['maintained-fork']);
 });
 
 test('offline: the curated list, translated', () => {
   const list = arsenal(content.github, 'ja');
-  assert.equal(list.length, Object.keys(content.github.curated).length);
+  assert.equal(list.length, Object.keys(content.github.curated).filter((name) => !content.github.exclude.includes(name)).length);
   assert.ok(list.every((i) => i.blurb));
+});
+
+test('hidden projects stay out of both live and offline lists', () => {
+  const hidden = ['senmori', 'claude-pstack-setup', 'mixo-ar', 'comfyui-mixo3dtools', 'mixodental'];
+  const live = hidden.map((name) => repo(name, '2026-12-01'));
+  for (const repos of [live, undefined]) {
+    const names = arsenal(content.github, 'en', repos).map((item) => item.name);
+    for (const name of hidden) assert.ok(!names.includes(name), name);
+  }
 });
 
 test('page languages map to the three written ones', () => {
@@ -31,10 +42,19 @@ test('page languages map to the three written ones', () => {
 });
 
 test('content.json has every text in en, zh-Hant and ja, and the files it points to exist', () => {
-  const texts = [content.name, content.tagline, content.hero, content.intro, content.founder, content.thisTool, content.work.title,
+  const texts = [content.name, content.tagline, content.hero, content.profile.heading, content.profile.role, ...content.profile.points,
+    content.strengths.title, ...content.strengths.items.flatMap((item) => [item.title, item.body]), content.work.title,
     ...content.work.cards.flatMap((card) => [card.title, card.body]), ...content.badges.map((b) => b.label), content.github.title, content.github.all,
-    ...Object.values(content.apps).flatMap((a) => [a.line, ...(a.story ? [a.story] : []), ...a.links.map((l) => l.label)]), ...content.links.map((l) => l.label),
+    ...content.links.map((l) => l.label),
     ...Object.values(content.github.curated)];
   for (const text of texts) for (const lang of ['en', 'zh-Hant', 'ja']) assert.ok(text[lang], `missing ${lang}: ${JSON.stringify(text).slice(0, 60)}`);
-  for (const src of [content.logo, ...content.badges.map((b) => b.src)]) readFileSync(new URL(src, import.meta.url));
+  assert.equal(content.links.find((link) => link.primary).href, 'https://mixocreative.com/');
+  assert.equal(content.profile.signature, 'assets/signature.svg');
+  readFileSync(new URL('assets/signature.png', import.meta.url));
+  assert.ok(content.strengths.items.some((item) => item.title.en === 'Art Director' && item.images.includes('assets/credential-tencent.svg')));
+  for (const src of [content.logo, content.profile.photo, content.profile.signature,
+    ...content.strengths.items.flatMap((item) => item.images), ...content.work.cards.map((card) => card.icon),
+    ...content.badges.map((b) => b.src),
+    ...content.links.flatMap((l) => l.icon ? [l.icon] : [])])
+    readFileSync(new URL(src, import.meta.url));
 });

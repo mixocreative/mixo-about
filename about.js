@@ -1,7 +1,7 @@
 // <mixo-about>: the Mixo Creative About dialog every Mixo app shows, loaded live from this repository so one edit
 // here (content.json, or this file) reaches every app without touching them. See README.md for how an app uses it.
 //
-//   <mixo-about app="mixoteratw" open-on-launch></mixo-about>
+//   <mixo-about open-on-launch></mixo-about>
 //   <script type="module" src="https://mixocreative.github.io/mixo-about/about.js"></script>
 //   … any button: document.querySelector('mixo-about').open()
 //
@@ -15,54 +15,158 @@ import { arsenal, contentLang } from './arsenal.js';
 const BASE = new URL('.', import.meta.url);
 const REPOS = (user) => `https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`;
 
-// Layout from the Stitch design "Mixo About" (stitch.google.com/projects/18073740981031401882), in the Mixo app palette:
-// paper, ink, hairlines, 2 px corners, one red (the Start a project button and the "This tool" label).
 const STYLE = `
 :host { all: initial; }
-dialog { box-sizing: border-box; width: min(600px, calc(100vw - 24px)); max-height: calc(100vh - 32px); padding: 0; overflow: auto;
-  border: 1px solid #c4bdb0; border-radius: 2px; background: #fbfaf7; color: #3b3631; font: 400 12px/1.6 var(--mixo-about-font, system-ui, sans-serif); }
-dialog::backdrop { background: rgb(59 54 49 / .5); }
-section { padding: 14px 20px; border-bottom: 1px solid #dcd7cd; }
-.head { display: flex; align-items: center; gap: 12px; padding: 12px 20px; }
-.head img { width: 36px; height: 36px; }
-.head h2 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; }
-.tag { margin: 0; color: #8a847a; font-size: 11px; }
-.close { margin-left: auto; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 2px; background: transparent; color: #3b3631; cursor: pointer; font: 14px/1 system-ui, sans-serif; }
-.close:hover { background: #ebe8e1; }
-.hero .line { margin: 0; font-size: 21px; font-weight: 500; line-height: 1.4; letter-spacing: -.005em; }
-.hero p:not(.line) { margin: 6px 0 0; color: #8a847a; }
-.founder { background: #f7efeb; }
-.founder p { margin: 0 0 8px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px 0 4px; border: 1px solid #e0cc9f; border-radius: 2px; background: #fbf3df; color: #6e5520; font-size: 11px; }
-.chip img { height: 16px; width: auto; }
-.tool { display: flex; gap: 10px; align-items: baseline; }
-.tool > span:first-child { flex: none; color: #7f0019; font-size: 11px; font-weight: 700; }
-.story { margin: 6px 0 0; color: #8a847a; font-size: 11px; }
-h3 { margin: 0 0 8px; font-size: 11px; font-weight: 700; color: #8a847a; letter-spacing: .06em; }
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-.card { padding: 10px 12px; border: 1px solid #dcd7cd; border-radius: 2px; background: #f4f2ed; }
-.card b { display: block; margin-bottom: 4px; }
-.card span { color: #8a847a; }
-.links { display: flex; flex-wrap: wrap; gap: 6px; }
-.links a { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 1px solid #c4bdb0; border-radius: 2px; color: #3b3631; text-decoration: none; }
-.links a:hover { background: #ebe8e1; }
-.links a.primary { background: #7f0019; border-color: #7f0019; color: #f4f2ed; font-weight: 700; }
-.links a.primary:hover { background: #96102b; }
-.tools-head { display: flex; justify-content: space-between; align-items: baseline; }
-.tools-head a { color: #3b3631; font-size: 11px; text-decoration: none; } .tools-head a:hover { text-decoration: underline; }
-ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; margin: 0; padding: 0; list-style: none; }
-li { padding: 5px 0; border-bottom: 1px solid #ebe8e1; }
-li a { display: block; color: #3b3631; font-weight: 700; text-decoration: none; } li a:hover { color: #7f0019; }
-li span { color: #8a847a; font-size: 11px; }
-.foot { margin: 0; padding: 8px 20px; background: #f7efeb; color: #8a847a; font-size: 10.5px; }
-@media (max-width: 520px) { .cards, ul { grid-template-columns: 1fr; } .hero .line { font-size: 18px; } }
+dialog {
+  --ink: #252321; --muted: #625d56; --line: #e3ded7; --surface: #fff;
+  --panel: #f5f2ee; --social-panel: #eeebe6;
+  --accent: #2c2926; --accent-hover: #171614;
+  box-sizing: border-box; width: min(660px, calc(100vw - 24px)); max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px); padding: 0; overflow: auto; overscroll-behavior: contain;
+  border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink);
+  box-shadow: 0 24px 80px rgb(35 30 25 / .24);
+  font: 400 14px/1.55 var(--mixo-about-font, system-ui, sans-serif);
+}
+dialog::backdrop { background: rgb(38 34 30 / .52); }
+p, h2, h3, figure { margin: 0; }
+h3 { font-size: 15px; font-weight: 700; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.icon-control {
+  box-sizing: border-box; display: inline-grid; place-items: center; width: 44px; height: 44px;
+  flex: 0 0 44px; border: 1px solid var(--line); border-radius: 10px; padding: 0;
+  background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.icon-control:hover { background: var(--panel); color: var(--accent); }
+.close { border-color: transparent; }
+.icon { width: 19px; height: 19px; }
+.hero, .badges, .profile, .strengths, .work, .tools { padding: 20px 28px; border-bottom: 1px solid var(--line); }
+.hero { background: var(--panel); padding-block: 26px; }
+.hero-title { display: grid; grid-template-columns: 52px minmax(0, 1fr) 44px; align-items: center; gap: 12px; }
+.hero-title img { display: block; width: 52px; height: 52px; object-fit: contain; }
+.hero h2 { color: #c69214; font-size: clamp(24px, 5.5vw, 36px); line-height: 1.15; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.hero h2 .brand-hanzi { font-family: 'Noto Serif TC', 'Noto Serif CJK TC', 'Songti TC', 'PMingLiU', serif; font-weight: 700; }
+.hero p { margin-top: 10px; font-size: 15px; max-width: 62ch; }
+.hero .story, .card p, li span, .foot p { color: var(--muted); }
+.badges {
+  display: flex; justify-content: center; align-items: center; padding-bottom: 0; border-bottom: 0;
+  background: var(--panel); color: var(--ink);
+}
+.badge-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; width: 100%; }
+.badge-list img { display: block; height: 90px; width: auto; max-width: 100%; object-fit: contain; }
+.profile { display: grid; grid-template-columns: 96px minmax(0, 1fr) 150px; align-items: center; gap: 16px; }
+.profile .portrait { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.profile .eyebrow { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+.profile h3 { font-size: 16px; }
+.profile .role { margin-top: 2px; color: var(--muted); font-size: 12px; }
+.profile .points { margin: 8px 0 0; padding-left: 17px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.profile .points li { overflow-wrap: anywhere; }
+.profile .points li + li { margin-top: 3px; }
+.profile .signature { display: block; width: 150px; height: auto; }
+.strengths { background: var(--panel); }
+.strengths h3 { margin-bottom: 12px; }
+.strength-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.strength-card { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.strength-card .marks { display: flex; align-items: center; gap: 2px; }
+.strength-card .marks img { width: 56px; max-height: 56px; object-fit: contain; }
+.strength-card .marks.paired { flex-direction: column; }
+.strength-card .marks.paired img { width: 34px; max-height: 28px; }
+.strength-card h4 { margin: 0; font-size: 13px; }
+.strength-card p { margin-top: 3px; color: var(--muted); font-size: 12px; }
+.work-head, .tools, .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.work-head { flex-wrap: wrap; }
+.primary {
+  display: inline-flex; align-items: center; min-height: 42px; padding: 0 14px; border-radius: 9px;
+  background: var(--accent); color: white; text-decoration: none; font-weight: 650;
+}
+.primary:hover { background: var(--accent-hover); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; margin-top: 12px; }
+.card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.card-icon { display: block; width: 28px; height: 28px; flex: none; }
+.card h4 { margin: 0; font-size: 14px; }
+.tools { align-items: flex-start; padding-block: 10px; }
+.tools details { flex: 1; min-width: 0; }
+.tools summary { display: flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.tools summary::-webkit-details-marker { display: none; }
+.tools details[open] summary .icon { transform: rotate(90deg); }
+.tools ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin: 6px 0; padding: 0; list-style: none; }
+.tools li { overflow-wrap: anywhere; }
+.tools li a { display: block; font-weight: 650; }
+.foot { flex-wrap: wrap; padding: 12px 24px; }
+.foot p { font-size: 12px; }
+.socials {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 0;
+  padding: 0; border-bottom: 1px solid var(--line); background: var(--social-panel);
+}
+.socials a {
+  display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 48px;
+  padding: 4px 8px; border: 0; border-inline-end: 1px solid rgb(255 255 255 / .22); border-radius: 0; background: #171614;
+  color: #fff; text-decoration: none; font-size: 13px; font-weight: 650;
+}
+.socials a:first-child { border-start-start-radius: 0; border-end-start-radius: 0; }
+.socials a:last-child { border-inline-end: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
+.socials a:hover { filter: brightness(.9); color: #fff; }
+.socials .social-cults3d:hover { background: #822ef5; }
+.socials .social-instagram:hover { background: linear-gradient(45deg, #833ab4, #c13584, #e1306c); }
+.socials .social-facebook:hover { background: #1877f2; }
+.socials .social-behance:hover { background: #1769ff; }
+.socials .icon { flex: none; width: 22px; height: 22px; color: #fff; }
+.socials .social-facebook .icon { fill: currentColor; stroke: none; }
+.socials .brand-logo { flex: none; width: 22px; height: 22px; object-fit: contain; }
+.socials .cults-logo { width: 80px; height: 26px; }
+@media (max-width: 540px) {
+  .socials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .socials a { min-height: 46px; }
+  .hero, .badges, .profile, .strengths, .work, .tools, .foot { padding-inline: 16px; }
+  .hero-title { grid-template-columns: 42px minmax(0, 1fr) 44px; gap: 8px; }
+  .hero-title img { width: 42px; height: 42px; }
+  .cards, .strength-grid, .tools ul { grid-template-columns: 1fr; }
+  .profile { grid-template-columns: 76px minmax(0, 1fr); }
+  .profile .portrait { width: 76px; height: 76px; }
+  .profile .signature { grid-column: 2; width: min(150px, 100%); }
+  .badge-list img { height: 82px; }
+}
 `;
 
+const ICONS = {
+  close: 'M6 6l12 12M18 6 6 18',
+  chevron: 'm9 6 6 6-6 6',
+  instagram: 'M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Zm8 9a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm2-5h.01',
+  facebook: 'M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4z',
+  github: 'M9 19c-4 1-4-2-6-2m15 4v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 21.4 6a4.4 4.4 0 0 0-.1-3.3S20.2 2.4 18 4a14 14 0 0 0-7 0C8.8 2.4 7.7 2.7 7.7 2.7a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 6.3 9.2c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 11 17.5V21'
+};
+
+function icon(name) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  const solidFacebook = name === 'facebook';
+  for (const [key, value] of Object.entries({
+    class: 'icon', viewBox: '0 0 24 24', fill: solidFacebook ? 'currentColor' : 'none', stroke: solidFacebook ? 'none' : 'currentColor',
+    'stroke-width': '1.7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true'
+  })) svg.setAttribute(key, value);
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', ICONS[name]);
+  svg.append(path);
+  return svg;
+}
+
 const el = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
-/** Text with <b>…</b> made bold; nothing else is markup. */
-const rich = (text = '') => text.split(/<b>(.*?)<\/b>/).map((part, i) => (i % 2 ? el('b', { textContent: part }) : part));
 const link = (href, ...children) => el('a', { href, target: '_blank', rel: 'noopener' }, ...children);
+
+function studioTitle(name) {
+  const mark = '明上堂';
+  const at = name.indexOf(mark);
+  return at < 0 ? el('h2', { id: 'title', textContent: name }) :
+    el('h2', { id: 'title' }, name.slice(0, at), el('span', { className: 'brand-hanzi', textContent: mark }), name.slice(at + mark.length));
+}
+
+function iconLink(href, label, name) {
+  const anchor = link(href, icon(name));
+  anchor.className = 'icon-control';
+  anchor.title = label;
+  anchor.setAttribute('aria-label', label);
+  return anchor;
+}
 
 class MixoAbout extends HTMLElement {
   #content; #repos; #dialog;
@@ -84,7 +188,7 @@ class MixoAbout extends HTMLElement {
       if (this.hasAttribute('open-on-launch')) this.open();
       // 60 unauthenticated calls an hour per address: a refused or failed call keeps the curated list.
       return fetch(REPOS(content.github.user)).then((r) => (r.ok ? r.json() : undefined)).then((repos) => {
-        if (Array.isArray(repos)) { this.#repos = repos; this.#render(); }
+        if (Array.isArray(repos)) { this.#repos = repos; this.#renderRepos(); }
       });
     }).catch((error) => console.warn('mixo-about: content not loaded', error));
   }
@@ -98,27 +202,73 @@ class MixoAbout extends HTMLElement {
     const c = this.#content; if (!c) return;
     const lang = contentLang(document.documentElement.lang);
     const t = (field) => field?.[lang] ?? field?.en ?? '';
-    const app = c.apps?.[this.getAttribute('app') ?? ''];
-    const close = el('button', { className: 'close', type: 'button', textContent: '✕', title: 'Close' });
-    close.setAttribute('aria-label', 'Close');
+    const closeLabel = { en: 'Close', 'zh-Hant': '關閉', ja: '閉じる' }[lang];
+    const close = el('button', { className: 'close icon-control', type: 'button', title: closeLabel }, icon('close'));
+    close.setAttribute('aria-label', closeLabel);
     close.addEventListener('click', () => this.close());
-    this.#dialog.setAttribute('aria-labelledby', 'title');
     const github = `https://github.com/${c.github.user}`;
+    const details = el('details', {}, el('summary', {}, icon('chevron'), t(c.github.title)), el('ul', { className: 'repo-list' }));
+    details.open = this.#dialog.querySelector('details')?.open ?? false;
+    const primary = c.links.find((l) => l.primary);
+    const socials = c.links.filter((l) => !l.primary && l.href !== github).map((l) => {
+      const label = t(l.label);
+      const name = label.toLowerCase();
+      let anchor;
+      if (l.icon) {
+        const logo = el('img', { className: `brand-logo${name === 'cults3d' ? ' cults-logo' : ''}`, src: new URL(l.icon, BASE).href, alt: '' });
+        anchor = name === 'cults3d' ? link(l.href, logo) : link(l.href, logo, label);
+      } else {
+        anchor = Object.hasOwn(ICONS, name) ? link(l.href, icon(name), label) : link(l.href, label);
+      }
+      anchor.className = `social-${name}`;
+      anchor.setAttribute('aria-label', label);
+      return anchor;
+    });
+
+    const socialNav = el('nav', { className: 'socials' }, ...socials);
+    socialNav.setAttribute('aria-label', { en: 'Mixo Creative profiles', 'zh-Hant': '明上堂平台連結', ja: 'Mixo Creative のプロフィール' }[lang]);
+
+    this.#dialog.setAttribute('aria-labelledby', 'title');
     this.#dialog.replaceChildren(
-      el('section', { className: 'head' }, el('img', { src: new URL(c.logo, BASE).href, alt: '' }),
-        el('div', {}, el('h2', { id: 'title', textContent: t(c.name) }), el('p', { className: 'tag', textContent: t(c.tagline) })), close),
-      el('section', { className: 'hero' }, el('p', { className: 'line', textContent: t(c.hero) }), el('p', { textContent: t(c.intro) })),
-      el('section', { className: 'founder' }, el('p', { textContent: t(c.founder) }),
-        el('div', { className: 'chips' }, ...c.badges.map((b) => el('span', { className: 'chip' }, el('img', { src: new URL(b.src, BASE).href, alt: '' }), t(b.label))))),
-      ...(app ? [el('section', {}, el('div', { className: 'tool' }, el('span', { textContent: t(c.thisTool) }), el('span', {}, ...rich(t(app.line)))),
-        ...(app.story ? [el('p', { className: 'story' }, ...rich(t(app.story)))] : []))] : []),
-      el('section', {}, el('h3', { textContent: t(c.work.title) }),
-        el('div', { className: 'cards' }, ...c.work.cards.map((card) => el('div', { className: 'card' }, el('b', { textContent: t(card.title) }), el('span', { textContent: t(card.body) })))),
-        el('div', { className: 'links' }, ...[...c.links, ...(app?.links ?? [])].map((l) => Object.assign(link(l.href, t(l.label)), { className: l.primary ? 'primary' : '' })))),
-      el('section', {}, el('div', { className: 'tools-head' }, el('h3', { textContent: t(c.github.title) }), link(github, t(c.github.all))),
-        el('ul', {}, ...arsenal(c.github, lang, this.#repos).map((r) => el('li', {}, link(r.url, r.title), el('span', { textContent: r.blurb }))))),
-      el('p', { className: 'foot', textContent: c.foot })
+      el('header', { className: 'hero' },
+        el('div', { className: 'hero-title' }, el('img', { src: new URL(c.logo, BASE).href, alt: '' }),
+          studioTitle(t(c.name)), close),
+        el('p', { textContent: t(c.hero) })),
+      el('section', { className: 'profile' },
+        el('img', { className: 'portrait', src: new URL(c.profile.photo, BASE).href, alt: c.profile.name }),
+        el('div', {}, el('p', { className: 'eyebrow', textContent: t(c.profile.heading) }), el('h3', { textContent: c.profile.name }),
+          el('p', { className: 'role', textContent: t(c.profile.role) }),
+          el('ul', { className: 'points' }, ...c.profile.points.map((point) => el('li', { textContent: t(point) })))),
+        el('img', { className: 'signature', src: new URL(c.profile.signature, BASE).href, alt: '' })),
+      ...(socials.length ? [socialNav] : []),
+      el('section', { className: 'badges' },
+        el('div', { className: 'badge-list' }, ...c.badges.map((b) => el('img', {
+          src: new URL(b.src, BASE).href, alt: t(b.label), title: t(b.label)
+        })))),
+      el('section', { className: 'strengths' },
+        el('h3', { textContent: t(c.strengths.title) }),
+        el('div', { className: 'strength-grid' }, ...c.strengths.items.map((item) =>
+          el('div', { className: 'strength-card' },
+            el('div', { className: `marks${item.images.length > 1 ? ' paired' : ''}` }, ...item.images.map((src) => el('img', { src: new URL(src, BASE).href, alt: '' }))),
+            el('div', {}, el('h4', { textContent: t(item.title) }), el('p', { textContent: t(item.body) })))))),
+      el('section', { className: 'work' },
+        el('div', { className: 'work-head' }, el('h3', { textContent: t(c.work.title) }),
+          ...(primary ? [Object.assign(link(primary.href, t(primary.label)), { className: 'primary' })] : [])),
+        el('div', { className: 'cards' }, ...c.work.cards.map((card) => el('div', { className: 'card' },
+          el('div', { className: 'card-head' },
+            el('img', { className: 'card-icon', src: new URL(card.icon, BASE).href, alt: '' }),
+            el('h4', { textContent: t(card.title) })),
+          el('p', { textContent: t(card.body) }))))),
+      el('section', { className: 'tools' }, details, iconLink(github, t(c.github.all), 'github')),
+      el('footer', { className: 'foot' }, el('p', { textContent: c.foot }))
     );
+    this.#renderRepos();
+  }
+
+  #renderRepos() {
+    const lang = contentLang(document.documentElement.lang);
+    this.#dialog.querySelector('.repo-list').replaceChildren(...arsenal(this.#content.github, lang, this.#repos)
+      .map((r) => el('li', {}, link(r.url, r.title), el('span', { textContent: r.blurb }))));
   }
 }
 

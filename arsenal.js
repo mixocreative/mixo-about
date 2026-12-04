@@ -8,6 +8,11 @@ export function contentLang(lang = '') {
   return l.startsWith('zh') ? 'zh-Hant' : l.startsWith('ja') ? 'ja' : 'en';
 }
 
+// New repositories get a readable title until a display name is set in content.json.
+function displayName(name) {
+  return name.replace(/[-_.]+/g, ' ').replace(/(^|\s)\p{L}/gu, (letter) => letter.toUpperCase());
+}
+
 /**
  * @param {{ user: string, exclude: string[], curated: Record<string, {title?: string} & Record<string, string>> }} github content.json's github block
  * @param {string} lang one of en, zh-Hant, ja
@@ -17,8 +22,12 @@ export function contentLang(lang = '') {
 export function arsenal(github, lang, repos) {
   const curated = github.curated ?? {};
   const exclude = new Set(github.exclude ?? []);
-  const item = (name, url, description) => ({ name, url, title: curated[name]?.title ?? name, blurb: curated[name]?.[lang] ?? description ?? '' });
-  if (!repos?.length) return Object.keys(curated).map((name) => item(name, `https://github.com/${github.user}/${name}`));
+  const item = (name, url, description) => ({ name, url, title: curated[name]?.title ?? displayName(name), blurb: curated[name]?.[lang] ?? description ?? '' });
+  if (!repos?.length) {
+    return Object.keys(curated)
+      .filter((name) => !exclude.has(name))
+      .map((name) => item(name, `https://github.com/${github.user}/${name}`));
+  }
   return repos
     .filter((r) => !r.private && !r.archived && !exclude.has(r.name) && (!r.fork || r.name in curated))
     .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))
