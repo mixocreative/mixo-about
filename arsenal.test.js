@@ -52,7 +52,7 @@ test('content.json has every text in en, zh-Hant and ja, and the files it points
   assert.equal(content.profile.signature, 'assets/signature.svg');
   readFileSync(new URL('assets/signature.png', import.meta.url));
   assert.ok(content.strengths.items.some((item) => item.title.en === 'Art Director' && item.images.includes('assets/credential-tencent.svg')));
-  for (const src of [content.logo, content.profile.photo, content.profile.signature,
+  for (const src of [content.logo, ...Object.values(content.wordmarks), content.profile.photo, content.profile.signature,
     ...content.strengths.items.flatMap((item) => item.images), ...content.work.cards.map((card) => card.icon),
     ...content.badges.map((b) => b.src),
     ...content.links.flatMap((l) => l.icon ? [l.icon] : [])])

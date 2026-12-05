@@ -29,6 +29,7 @@ def image_url(filename):
 def build():
     content = json.loads(read("content.json"))
     content["logo"] = image_url(content["logo"])
+    content["wordmarks"] = {key: image_url(src) for key, src in content["wordmarks"].items()}
     for badge in content["badges"]:
         badge["src"] = image_url(badge["src"])
     content["profile"]["photo"] = image_url(content["profile"]["photo"])

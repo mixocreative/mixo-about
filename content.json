@@ -10,6 +10,10 @@
   "ja": "平面から立体まで、あらゆる領域の視覚的美を構築する"
  },
  "logo": "assets/logo3d.png",
+ "wordmarks": {
+  "zh": "assets/mixo-type-zh.svg",
+  "en": "assets/mixo-type-en.svg"
+ },
  "hero": {
   "en": "Brand identity, 3D form and print — and software R&D that makes them work.",
   "zh-Hant": "品牌識別、3D 列印與美術造型 · 軟體開發。",
@@ -67,6 +71,22 @@
     "en": "Adobe Behance featured",
     "zh-Hant": "Adobe Behance 官方認證",
     "ja": "Adobe Behance 公式認定"
+   }
+  },
+  {
+   "src": "assets/3dprintable.svg",
+   "label": {
+    "en": "3D Printable",
+    "zh-Hant": "3D Printable 設計師",
+    "ja": "3D Printable デザイナー"
+   }
+  },
+  {
+   "src": "assets/steam.svg",
+   "label": {
+    "en": "Society 5.0 STEAM Education",
+    "zh-Hant": "Society 5.0 STEAM 教育",
+    "ja": "Society 5.0 STEAM教育"
    }
   }
  ],

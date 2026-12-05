@@ -43,9 +43,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .hero, .badges, .profile, .strengths, .work, .tools { padding: 20px 28px; border-bottom: 1px solid var(--line); }
 .hero { background: var(--panel); padding-block: 26px; }
 .hero-title { display: grid; grid-template-columns: 52px minmax(0, 1fr) 44px; align-items: center; gap: 12px; }
-.hero-title img { display: block; width: 52px; height: 52px; object-fit: contain; }
-.hero h2 { color: #c69214; font-size: clamp(24px, 5.5vw, 36px); line-height: 1.15; letter-spacing: -.025em; overflow-wrap: anywhere; }
-.hero h2 .brand-hanzi { font-family: 'Noto Serif TC', 'Noto Serif CJK TC', 'Songti TC', 'PMingLiU', serif; font-weight: 700; }
+.hero-title > img { display: block; width: 52px; height: 52px; object-fit: contain; }
+.hero-brand { display: flex; align-items: center; min-width: 0; }
+.hero-wordmarks { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px 12px; min-width: 0; }
+.hero-wordmarks img { display: block; flex: none; width: auto; object-fit: contain; }
+.hero-wordmarks img:first-child { height: 40px; }
+.hero-wordmarks img:last-child { height: 30px; }
 .hero p { margin-top: 10px; font-size: 15px; max-width: 62ch; }
 .hero .story, .card p, li span, .foot p { color: var(--muted); }
 .badges {
@@ -126,7 +129,10 @@ a { color: var(--accent); text-underline-offset: 3px; }
   .socials a { min-height: 46px; }
   .hero, .badges, .profile, .strengths, .work, .tools, .foot { padding-inline: 16px; }
   .hero-title { grid-template-columns: 42px minmax(0, 1fr) 44px; gap: 8px; }
-  .hero-title img { width: 42px; height: 42px; }
+  .hero-title > img { width: 42px; height: 42px; }
+  .hero-wordmarks { gap: 5px 8px; }
+  .hero-wordmarks img:first-child { height: 32px; }
+  .hero-wordmarks img:last-child { height: 24px; }
   .cards, .strength-grid, .tools ul { grid-template-columns: 1fr; }
   .profile { grid-template-columns: 76px minmax(0, 1fr); }
   .profile .portrait { width: 76px; height: 76px; }
@@ -159,13 +165,6 @@ function icon(name) {
 
 const el = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
 const link = (href, ...children) => el('a', { href, target: '_blank', rel: 'noopener' }, ...children);
-
-function studioTitle(name) {
-  const mark = '明上堂';
-  const at = name.indexOf(mark);
-  return at < 0 ? el('h2', { id: 'title', textContent: name }) :
-    el('h2', { id: 'title' }, name.slice(0, at), el('span', { className: 'brand-hanzi', textContent: mark }), name.slice(at + mark.length));
-}
 
 function iconLink(href, label, name) {
   const anchor = link(href, icon(name));
@@ -239,7 +238,10 @@ class MixoAbout extends HTMLElement {
     this.#dialog.replaceChildren(
       el('header', { className: 'hero' },
         el('div', { className: 'hero-title' }, el('img', { src: new URL(c.logo, BASE).href, alt: '' }),
-          studioTitle(t(c.name)), close),
+          el('h2', { className: 'hero-brand', id: 'title', ariaLabel: t(c.name) },
+            el('span', { className: 'hero-wordmarks', 'aria-hidden': 'true' },
+              el('img', { src: new URL(c.wordmarks.zh, BASE).href, alt: '' }),
+              el('img', { src: new URL(c.wordmarks.en, BASE).href, alt: '' }))), close),
         el('p', { textContent: t(c.hero) })),
       ...(socials.length ? [socialNav] : []),
       el('section', { className: 'badges' },
