@@ -38,17 +38,19 @@ a { color: var(--accent); text-underline-offset: 3px; }
   background: var(--surface); color: var(--ink); cursor: pointer;
 }
 .icon-control:hover { background: var(--panel); color: var(--accent); }
-.close { border-color: transparent; }
+.close { border-color: transparent; border-radius: 50%; }
 .icon { width: 19px; height: 19px; }
 .hero, .badges, .profile, .strengths, .work, .tools { padding: 20px 28px; border-bottom: 1px solid var(--line); }
-.hero { background: var(--panel); padding-block: 26px; }
-.hero-title { display: grid; grid-template-columns: 52px minmax(0, 1fr) 44px; align-items: center; gap: 12px; }
-.hero-title > img { display: block; width: 52px; height: 52px; object-fit: contain; }
-.hero-brand { display: flex; align-items: center; min-width: 0; }
-.hero-wordmarks { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px 12px; min-width: 0; }
+.hero { background: var(--panel); padding-top: 26px; padding-bottom: 0; border-bottom: 0; }
+.hero-title { position: relative; display: flex; justify-content: center; align-items: center; min-height: 64px; }
+.hero-lockup { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 100%; }
+.hero-mark { display: block; flex: none; width: 64px; height: 64px; object-fit: contain; }
+.hero-brand { display: block; flex: none; min-width: 0; height: auto; margin: 0; padding: 0; line-height: 0; }
+.hero-wordmarks { display: flex; align-items: center; justify-content: flex-start; flex-wrap: nowrap; gap: 8px 12px; min-width: 0; }
 .hero-wordmarks img { display: block; flex: none; width: auto; object-fit: contain; }
 .hero-wordmarks img:first-child { height: 40px; }
 .hero-wordmarks img:last-child { height: 30px; }
+.hero-title > .close { position: absolute; top: 50%; right: 0; transform: translateY(-50%); }
 .hero p { margin-top: 10px; font-size: 15px; max-width: 62ch; }
 .hero .story, .card p, li span, .foot p { color: var(--muted); }
 .badges {
@@ -74,6 +76,8 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .strengths details[open] summary .icon { transform: rotate(90deg); }
 .strengths summary h3 { display: flex; align-items: center; flex: 1; gap: 12px; margin: 0; }
 .strengths summary h3::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+.career-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid transparent; border-radius: 999px; color: var(--ink); white-space: nowrap; transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
+.strengths summary:hover .career-pill, .strengths summary:focus-visible .career-pill { transform: translateY(-1px); border-color: #171614; background: #171614; color: #fff; }
 .strengths .strength-grid { margin-top: 12px; }
 .strength-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .strength-card { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
@@ -83,56 +87,69 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .strength-card .marks.paired img { width: 34px; max-height: 28px; }
 .strength-card h4 { margin: 0; font-size: 13px; }
 .strength-card p { margin-top: 3px; color: var(--muted); font-size: 12px; }
-.work-head, .tools, .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.work-head { flex-wrap: wrap; }
-.primary {
-  display: inline-flex; align-items: center; min-height: 42px; padding: 0 14px; border-radius: 9px;
-  background: var(--accent); color: white; text-decoration: none; font-weight: 650;
-}
-.primary:hover { background: var(--accent-hover); }
+.tools, .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.work details { flex: 1; min-width: 0; }
+.work summary { display: flex; align-items: center; min-height: 32px; cursor: pointer; list-style: none; }
+.work summary::-webkit-details-marker { display: none; }
+.work summary .icon { transition: transform .15s ease; }
+.work details[open] summary .icon { transform: rotate(90deg); }
+.work summary h3 { display: flex; align-items: center; flex: 1; gap: 12px; margin: 0; }
+.work summary h3::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+.work-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid transparent; border-radius: 999px; color: var(--ink); white-space: nowrap; transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
+.work summary:hover .work-pill, .work summary:focus-visible .work-pill { transform: translateY(-1px); border-color: #171614; background: #171614; color: #fff; }
+.work .work-content { padding-top: 8px; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; margin-top: 12px; }
 .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
 .card-icon { display: block; width: 28px; height: 28px; flex: none; }
 .card h4 { margin: 0; font-size: 14px; }
 .tools { align-items: flex-start; padding-block: 10px; }
 .tools details { flex: 1; min-width: 0; }
-.tools summary { display: flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.tools summary { display: flex; align-items: center; min-height: 32px; cursor: pointer; list-style: none; }
 .tools summary::-webkit-details-marker { display: none; }
 .tools details[open] summary .icon { transform: rotate(90deg); }
+.tools summary h3 { display: flex; align-items: center; flex: 1; gap: 12px; margin: 0; }
+.tools summary h3::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+.tools-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid transparent; border-radius: 999px; color: var(--ink); white-space: nowrap; transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
+.tools summary:hover .tools-pill, .tools summary:focus-visible .tools-pill { transform: translateY(-1px); border-color: #171614; background: #171614; color: #fff; }
 .tools ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin: 6px 0; padding: 0; list-style: none; }
 .tools li { overflow-wrap: anywhere; }
 .tools li a { display: block; font-weight: 650; }
 .foot { flex-wrap: wrap; padding: 12px 24px; }
 .foot p { font-size: 12px; }
 .socials {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 0;
-  padding: 0; border-bottom: 1px solid var(--line); background: var(--social-panel);
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; width: 100%; gap: 10px;
+  padding: 2px 0; border: 0; background: var(--panel);
 }
 .socials a {
-  display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 48px;
-  padding: 4px 8px; border: 0; border-inline-end: 1px solid rgb(255 255 255 / .22); border-radius: 0; background: #171614;
-  color: #fff; text-decoration: none; font-size: 13px; font-weight: 650;
+  box-sizing: border-box; display: inline-flex; flex: 0 0 40px; align-items: center; justify-content: flex-start;
+  gap: 8px; width: 40px; height: 40px; overflow: hidden; padding: 0 9px; border: 0; border-radius: 20px;
+  background: var(--panel); color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 650;
+  transition: width .22s ease, flex-basis .22s ease, background-color .18s ease, color .18s ease;
 }
-.socials a:first-child { border-start-start-radius: 0; border-end-start-radius: 0; }
-.socials a:last-child { border-inline-end: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
-.socials a:hover { filter: brightness(.9); color: #fff; }
+.socials a:hover { color: #fff; }
+.socials a:hover, .socials a:focus-visible { flex-basis: var(--expanded-width, 132px); width: var(--expanded-width, 132px); }
+.social-label { flex: none; max-width: 0; overflow: hidden; opacity: 0; white-space: nowrap; transition: max-width .22s ease, opacity .16s ease; }
+.socials a:hover .social-label, .socials a:focus-visible .social-label { max-width: 150px; opacity: 1; }
 .socials .social-cults3d:hover { background: #822ef5; }
 .socials .social-instagram:hover { background: linear-gradient(45deg, #833ab4, #c13584, #e1306c); }
 .socials .social-facebook:hover { background: #1877f2; }
 .socials .social-behance:hover { background: #1769ff; }
-.socials .icon { flex: none; width: 22px; height: 22px; color: #fff; }
+.socials .icon { display: block; flex: 0 0 22px; width: 22px; height: 22px; color: currentColor; }
 .socials .social-facebook .icon { fill: currentColor; stroke: none; }
-.socials .brand-logo { flex: none; width: 22px; height: 22px; object-fit: contain; }
-.socials .cults-logo { width: 80px; height: 26px; }
+.socials .brand-logo { display: block; flex: 0 0 22px; width: 22px; height: 22px; object-fit: contain; filter: brightness(0); }
+.socials a:hover .brand-logo { filter: brightness(0) invert(1); }
+.socials .cults-logo { object-fit: cover; object-position: left center; }
 @media (max-width: 540px) {
-  .socials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .socials a { min-height: 46px; }
+  .socials { gap: 8px; }
+  .socials a { flex-basis: 38px; width: 38px; height: 38px; padding-inline: 8px; }
+  .socials a:hover, .socials a:focus-visible { flex-basis: var(--expanded-width, 132px); width: var(--expanded-width, 132px); }
   .hero, .badges, .profile, .strengths, .work, .tools, .foot { padding-inline: 16px; }
-  .hero-title { grid-template-columns: 42px minmax(0, 1fr) 44px; gap: 8px; }
-  .hero-title > img { width: 42px; height: 42px; }
+  .hero-title { min-height: 50px; padding-right: 52px; }
+  .hero-lockup { gap: 8px; }
+  .hero-mark { width: 50px; height: 50px; }
   .hero-wordmarks { gap: 5px 8px; }
-  .hero-wordmarks img:first-child { height: 32px; }
-  .hero-wordmarks img:last-child { height: 24px; }
+  .hero-wordmarks img:first-child { height: 30px; }
+  .hero-wordmarks img:last-child { height: 22px; }
   .cards, .strength-grid, .tools ul { grid-template-columns: 1fr; }
   .profile { grid-template-columns: 76px minmax(0, 1fr); }
   .profile .portrait { width: 76px; height: 76px; }
@@ -213,21 +230,22 @@ class MixoAbout extends HTMLElement {
     close.setAttribute('aria-label', closeLabel);
     close.addEventListener('click', () => this.close());
     const github = `https://github.com/${c.github.user}`;
-    const details = el('details', {}, el('summary', {}, icon('chevron'), t(c.github.title)), el('ul', { className: 'repo-list' }));
+    const details = el('details', {}, el('summary', {}, el('h3', {}, el('span', { className: 'tools-pill' }, icon('chevron'), t(c.github.title)))), el('ul', { className: 'repo-list' }));
     details.open = this.#dialog.querySelector('details')?.open ?? false;
-    const primary = c.links.find((l) => l.primary);
     const socials = c.links.filter((l) => !l.primary && l.href !== github).map((l) => {
       const label = t(l.label);
       const name = label.toLowerCase();
-      let anchor;
+      let mark;
       if (l.icon) {
-        const logo = el('img', { className: `brand-logo${name === 'cults3d' ? ' cults-logo' : ''}`, src: new URL(l.icon, BASE).href, alt: '' });
-        anchor = name === 'cults3d' ? link(l.href, logo) : link(l.href, logo, label);
+        mark = el('img', { className: `brand-logo${name === 'cults3d' ? ' cults-logo' : ''}`, src: new URL(l.icon, BASE).href, alt: '' });
       } else {
-        anchor = Object.hasOwn(ICONS, name) ? link(l.href, icon(name), label) : link(l.href, label);
+        mark = Object.hasOwn(ICONS, name) ? icon(name) : el('span');
       }
+      const anchor = link(l.href, mark, el('span', { className: 'social-label', textContent: label }));
       anchor.className = `social-${name}`;
       anchor.setAttribute('aria-label', label);
+      anchor.title = label;
+      anchor.style.setProperty('--expanded-width', `${Math.min(200, Math.max(94, 64 + label.length * 7))}px`);
       return anchor;
     });
 
@@ -237,12 +255,15 @@ class MixoAbout extends HTMLElement {
     this.#dialog.setAttribute('aria-labelledby', 'title');
     this.#dialog.replaceChildren(
       el('header', { className: 'hero' },
-        el('div', { className: 'hero-title' }, el('img', { src: new URL(c.logo, BASE).href, alt: '' }),
-          el('h2', { className: 'hero-brand', id: 'title', ariaLabel: t(c.name) },
-            el('span', { className: 'hero-wordmarks', 'aria-hidden': 'true' },
-              el('img', { src: new URL(c.wordmarks.zh, BASE).href, alt: '' }),
-              el('img', { src: new URL(c.wordmarks.en, BASE).href, alt: '' }))), close),
-        el('p', { textContent: t(c.hero) })),
+        el('div', { className: 'hero-title' },
+          el('div', { className: 'hero-lockup' },
+            el('img', { className: 'hero-mark', src: new URL(c.logo, BASE).href, alt: '' }),
+            el('h2', { className: 'hero-brand', id: 'title', ariaLabel: t(c.name) },
+              el('span', { className: 'hero-wordmarks', 'aria-hidden': 'true' },
+                el('img', { src: new URL(c.wordmarks.zh, BASE).href, alt: '' }),
+                el('img', { src: new URL(c.wordmarks.en, BASE).href, alt: '' })))),
+          close),
+      ),
       ...(socials.length ? [socialNav] : []),
       el('section', { className: 'badges' },
         el('div', { className: 'badge-list' }, ...c.badges.map((b) => el('img', {
@@ -250,7 +271,7 @@ class MixoAbout extends HTMLElement {
         })))),
       el('section', { className: 'strengths' },
         el('details', {},
-          el('summary', {}, icon('chevron'), el('h3', { textContent: t(c.strengths.title) })),
+          el('summary', {}, el('h3', {}, el('span', { className: 'career-pill' }, icon('chevron'), t(c.strengths.title)))),
           el('section', { className: 'profile' },
             el('div', { className: 'profile-visual' },
               el('img', { className: 'portrait', src: new URL(c.profile.photo, BASE).href, alt: c.profile.name }),
@@ -263,13 +284,14 @@ class MixoAbout extends HTMLElement {
               el('div', { className: `marks${item.images.length > 1 ? ' paired' : ''}` }, ...item.images.map((src) => el('img', { src: new URL(src, BASE).href, alt: '' }))),
               el('div', {}, el('h4', { textContent: t(item.title) }), el('p', { textContent: t(item.body) }))))))),
       el('section', { className: 'work' },
-        el('div', { className: 'work-head' }, el('h3', { textContent: t(c.work.title) }),
-          ...(primary ? [Object.assign(link(primary.href, t(primary.label)), { className: 'primary' })] : [])),
-        el('div', { className: 'cards' }, ...c.work.cards.map((card) => el('div', { className: 'card' },
-          el('div', { className: 'card-head' },
-            el('img', { className: 'card-icon', src: new URL(card.icon, BASE).href, alt: '' }),
-            el('h4', { textContent: t(card.title) })),
-          el('p', { textContent: t(card.body) }))))),
+        el('details', {},
+          el('summary', {}, el('h3', {}, el('span', { className: 'work-pill' }, icon('chevron'), t(c.work.title)))),
+          el('div', { className: 'work-content' },
+              el('div', { className: 'cards' }, ...c.work.cards.map((card) => el('div', { className: 'card' },
+                el('div', { className: 'card-head' },
+                  el('img', { className: 'card-icon', src: new URL(card.icon, BASE).href, alt: '' }),
+                  el('h4', { textContent: t(card.title) })),
+                el('p', { textContent: t(card.body) }))))))),
       el('section', { className: 'tools' }, details, iconLink(github, t(c.github.all), 'github')),
       el('footer', { className: 'foot' }, el('p', { textContent: c.foot }))
     );
