@@ -78,6 +78,12 @@ It is a standard custom element, so any framework renders it as a plain tag. Loa
 - **Open tools list**: read live from GitHub (public, not archived, newest activity first). A new public repository
   appears on its own. `github.curated` gives known ones a title and translated one-liner, and is the list shown when
   GitHub cannot be reached; `github.exclude` hides one. Forks only show when curated. Rules: `arsenal.js`.
+  A curated `title` is one string, or `{ "en": ..., "zh-Hant": ... }` when a tool has its own Chinese name (the
+  owner's names, 2026-12-13, same as mixocreative.com/zh/about).
+- **Private tools**: `github.private` lists work whose code is private (mixoDental, mixoTerra, mixoSpatial, Senmori
+  Lead Engine, MIXO Social Automator), worded as on the website's About page. Each is named and described, never
+  linked to its repository; only an item with its own public app address (`site`, today only mixoTerra) links, and
+  `arsenal.test.js` fails if any item points at github.com.
 - **Look**: `about.js` (`STYLE`). The dialog uses a shadow root so host app styles do not affect it.
 
 ## Check

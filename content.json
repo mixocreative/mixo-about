@@ -303,14 +303,14 @@
    {
     "icon": "assets/service-tools.svg",
     "title": {
-     "en": "Tools & software",
-     "zh-Hant": "工具與軟體",
-     "ja": "ツールとソフトウェア"
+     "en": "Design management & AI workflows",
+     "zh-Hant": "設計管理與 AI 工作流",
+     "ja": "デザインマネジメントとAIワークフロー"
     },
     "body": {
-     "en": "Web applications and tools for 3D and AI workflows.",
-     "zh-Hant": "網頁應用程式、JavaScript、Python、Blender 3D 與 AI 流程工具。",
-     "ja": "ウェブアプリと、3D・AIの制作工程で使うツール。"
+     "en": "Automation built from an artist's and a design manager's point of view: workflows for 3D and AI projects, and automated set-ups for the office and for online shops.",
+     "zh-Hant": "從藝術創作與設計管理的角度開發的自動化工具，涵蓋 3D 與 AI 專案的工作流程，以及辦公室與網路商店架設的自動化。",
+     "ja": "アート制作とデザインマネジメントの視点から開発した自動化ツール。3DとAIプロジェクトのワークフローから、オフィス業務やネットショップ構築の自動化まで。"
     }
    }
   ]
@@ -402,13 +402,19 @@
     "ja": "正確なICCプロファイルで印刷と画面をつなぐカラーエンジニアリング"
    },
    "mixo3dgen-releases": {
-    "title": "Mixo 3DGEN",
+    "title": {
+     "en": "Mixo 3DGEN",
+     "zh-Hant": "3DGEN 手機遠端掃描生成 3D（本地 AI 模型）工具"
+    },
     "en": "Photos to 3D models on your own PC, free",
     "zh-Hant": "在自己的電腦上把照片變成 3D 模型，免費",
     "ja": "自分のPCで写真から3Dモデルを作成、無料"
    },
    "mixo-tile-gen": {
-    "title": "Mixo Tile Generator",
+    "title": {
+     "en": "Mixo Tile Generator",
+     "zh-Hant": "花磚浮雕掃描生成 3D（非 AI）工具"
+    },
     "en": "A Taiwanese majolica tile photo into a multi-colour printable 3D relief",
     "zh-Hant": "把台灣花磚照片變成可列印的多色 3D 浮雕",
     "ja": "台湾マジョリカタイルの写真を多色の3Dレリーフに"
@@ -424,19 +430,28 @@
     "ja": "複数の3Dメッシュを1つのシーンにまとめるComfyUIノード"
    },
    "twsy": {
-    "title": "Team Taiwan 3D Lettering",
+    "title": {
+     "en": "Team Taiwan 3D Lettering",
+     "zh-Hant": "台灣尚勇開源字體設計"
+    },
     "en": "\"Team Taiwan\" 3D ligature, open source",
     "zh-Hant": "「台灣尚勇」3D 合體字，開源",
     "ja": "「台湾尚勇」の3D合体字、オープンソース"
    },
    "cia": {
-    "title": "Code Integrity Auditor",
+    "title": {
+     "en": "Code Integrity Auditor",
+     "zh-Hant": "Code Integrity Auditor 程式設計管理工具"
+    },
     "en": "Code Integrity Auditor: an AI skill that audits how any codebase is wired",
     "zh-Hant": "程式完整性稽核：檢查任何程式碼串接是否完整的 AI 技能",
     "ja": "コード整合性監査：あらゆるコードの配線を点検するAIスキル"
    },
    "ecommerce-cia": {
-    "title": "Taiwan E-Commerce Integration",
+    "title": {
+     "en": "Taiwan E-Commerce Integration",
+     "zh-Hant": "ecommerce-cia 台灣電商金流架設工具"
+    },
     "en": "Taiwan e-commerce payment integration and audit, as an AI skill",
     "zh-Hant": "台灣電商金流串接與完整性審查 AI 技能",
     "ja": "台湾ECの決済連携と監査のAIスキル"
@@ -469,6 +484,74 @@
    "en": "See all on GitHub ↗",
    "zh-Hant": "在 GitHub 看全部 ↗",
    "ja": "GitHub ですべて見る ↗"
+  },
+  "private": {
+   "title": {
+    "en": "Private tools (code not public)",
+    "zh-Hant": "未公開原始碼的工具",
+    "ja": "非公開ツール（ソース非公開）"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "mixoDental",
+      "zh-Hant": "mixoDental 牙科模型支撐生成工具",
+      "ja": "mixoDental"
+     },
+     "blurb": {
+      "en": "Free resin 3D-print supports made in the browser: automatic, tree and manual supports, STL export, and your files never leave your computer.",
+      "zh-Hant": "在瀏覽器裡免費產生光固化 3D 列印支撐：自動、樹狀與手動支撐，匯出 STL，檔案不會離開你的電腦。",
+      "ja": "ブラウザで作る無料のレジン3Dプリント用サポート。自動・ツリー・手動のサポートとSTL書き出しに対応し、ファイルはパソコンの外に出ません。"
+     }
+    },
+    {
+     "title": {
+      "en": "mixoTerra"
+     },
+     "blurb": {
+      "en": "Cut a piece of Taiwan out of a live 3D map, terrain and buildings included, and turn it into a watertight model ready to print.",
+      "zh-Hant": "從即時 3D 地圖切下一塊台灣，連同地形與建築，變成可以直接列印的封閉模型。",
+      "ja": "台湾のライブ3Dマップから地形や建物ごと一部を切り出し、そのまま印刷できる水密モデルにします。"
+     },
+     "site": "https://terra.mixocreative.com/"
+    },
+    {
+     "title": {
+      "en": "mixoSpatial",
+      "zh-Hant": "mixoSpatial 3D 滑鼠遙控瀏覽工具",
+      "ja": "mixoSpatial"
+     },
+     "blurb": {
+      "en": "A thumb-sized rechargeable Bluetooth puck: turn it in your hand and the 3D model on screen turns with it. Firmware, web client and enclosure, designed together.",
+      "zh-Hant": "拇指大小的充電式藍牙圓盤：在手中轉動，螢幕上的 3D 模型就跟著轉。韌體、網頁端與外殼一起設計。",
+      "ja": "親指サイズの充電式Bluetoothパック。手で回すと、画面の3Dモデルも一緒に回ります。ファームウェア、Webクライアント、筐体まで一体で設計。"
+     }
+    },
+    {
+     "title": {
+      "en": "Senmori Lead Engine",
+      "zh-Hant": "Senmori 開發客戶引擎工具",
+      "ja": "Senmori リードエンジン"
+     },
+     "blurb": {
+      "en": "Finds new business customers for Senmori: two AI agents research companies and write draft emails, and a person reads and sends every one.",
+      "zh-Hant": "為 Senmori 開發新的企業客戶：兩個 AI 代理負責研究公司、撰寫信件草稿，每一封都由真人確認後寄出。",
+      "ja": "Senmori の新規取引先開拓ツール。2つのAIエージェントが企業を調べてメールの下書きを作り、送信は必ず人が確認して行います。"
+     }
+    },
+    {
+     "title": {
+      "en": "MIXO Social Automator",
+      "zh-Hant": "社交媒體自動回覆工具",
+      "ja": "MIXO Social Automator"
+     },
+     "blurb": {
+      "en": "Keyword auto-replies for Facebook, Instagram and Threads: when someone comments a keyword, it replies in public and sends them a message. Runs free on Cloudflare, managed from a dashboard or any AI.",
+      "zh-Hant": "Facebook、Instagram、Threads 的關鍵字自動回覆：有人在貼文留言關鍵字，就自動公開回覆並私訊。在 Cloudflare 上免費運行，可用儀表板或任何 AI 管理。",
+      "ja": "Facebook・Instagram・Threads のキーワード自動返信。投稿にキーワードがコメントされると、公開返信とメッセージを自動で送ります。Cloudflare 上で無料で動き、ダッシュボードやAIから管理できます。"
+     }
+    }
+   ]
   }
  },
  "foot": "Mixo Creative Ltd. · 明上堂有限公司 · mixocreative.com"

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { arsenal, contentLang } from './arsenal.js';
+import { arsenal, contentLang, privateWork } from './arsenal.js';
 
 const content = JSON.parse(readFileSync(new URL('content.json', import.meta.url), 'utf8'));
 const repo = (name, pushed, extra = {}) => ({ name, html_url: `https://github.com/mixocreative/${name}`, description: `${name} from GitHub`, fork: false, archived: false, pushed_at: pushed, ...extra });
@@ -37,6 +37,22 @@ test('hidden projects stay out of both live and offline lists', () => {
   }
 });
 
+test('a curated title may differ per language (the owner names tools in Chinese differently)', () => {
+  const github = { ...content.github, curated: { tool: { title: { en: 'Tool', 'zh-Hant': '工具名稱' }, en: 'x', 'zh-Hant': 'y', ja: 'z' } } };
+  const [zh] = arsenal(github, 'zh-Hant', [repo('tool', '2026-12-01')]);
+  const [ja] = arsenal(github, 'ja', [repo('tool', '2026-12-01')]);
+  assert.equal(zh.title, '工具名稱');
+  assert.equal(ja.title, 'Tool', 'a language without its own title falls back to English');
+});
+
+test('private work is named, never linked to its code; only an item with its own app address links', () => {
+  const items = privateWork(content.github, 'zh-Hant');
+  assert.ok(items.length >= 5);
+  assert.ok(items.every((i) => i.title && i.blurb));
+  for (const i of items) assert.ok(!i.url || !i.url.includes('github.com'), `${i.title} links to its private repository`);
+  assert.deepEqual(items.filter((i) => i.url).map((i) => i.url), ['https://terra.mixocreative.com/']);
+});
+
 test('page languages map to the three written ones', () => {
   assert.deepEqual(['zh-TW', 'zh-Hant', 'ja-JP', 'en', '', 'fr'].map(contentLang), ['zh-Hant', 'zh-Hant', 'ja', 'en', 'en', 'en']);
 });
@@ -46,7 +62,8 @@ test('content.json has every text in en, zh-Hant and ja, and the files it points
     content.strengths.title, ...content.strengths.items.flatMap((item) => [item.title, item.body]), content.work.title,
     ...content.work.cards.flatMap((card) => [card.title, card.body]), ...content.badges.map((b) => b.label), content.github.title, content.github.all,
     ...content.links.map((l) => l.label),
-    ...Object.values(content.github.curated)];
+    ...Object.values(content.github.curated), content.github.private.title,
+    ...content.github.private.items.map((item) => item.blurb)]; // titles may be one name for all languages (mixoTerra)
   for (const text of texts) for (const lang of ['en', 'zh-Hant', 'ja']) assert.ok(text[lang], `missing ${lang}: ${JSON.stringify(text).slice(0, 60)}`);
   assert.equal(content.links.find((link) => link.primary).href, 'https://mixocreative.com/');
   assert.equal(content.profile.signature, 'assets/signature.svg');

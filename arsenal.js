@@ -13,6 +13,20 @@ function displayName(name) {
   return name.replace(/[-_.]+/g, ' ').replace(/(^|\s)\p{L}/gu, (letter) => letter.toUpperCase());
 }
 
+// A title is one string for every language, or { en, zh-Hant?, ja? } when the owner names a tool differently in one.
+function localTitle(title, lang) {
+  return typeof title === 'object' && title !== null ? title[lang] ?? title.en : title;
+}
+
+/**
+ * Private work: named and described, never linked to its code (the repositories are private). Only an item with
+ * its own public app address (`site`) links, and it links there.
+ * @returns {{ title: string, url?: string, blurb: string }[]}
+ */
+export function privateWork(github, lang) {
+  return (github.private?.items ?? []).map((i) => ({ title: localTitle(i.title, lang), url: i.site, blurb: i.blurb[lang] ?? i.blurb.en }));
+}
+
 /**
  * @param {{ user: string, exclude: string[], curated: Record<string, {title?: string} & Record<string, string>> }} github content.json's github block
  * @param {string} lang one of en, zh-Hant, ja
@@ -22,7 +36,7 @@ function displayName(name) {
 export function arsenal(github, lang, repos) {
   const curated = github.curated ?? {};
   const exclude = new Set(github.exclude ?? []);
-  const item = (name, url, description) => ({ name, url, title: curated[name]?.title ?? displayName(name), blurb: curated[name]?.[lang] ?? description ?? '' });
+  const item = (name, url, description) => ({ name, url, title: localTitle(curated[name]?.title, lang) ?? displayName(name), blurb: curated[name]?.[lang] ?? description ?? '' });
   if (!repos?.length) {
     return Object.keys(curated)
       .filter((name) => !exclude.has(name))

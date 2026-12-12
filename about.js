@@ -10,7 +10,7 @@
 // - The language follows <html lang> (watched), so the host's own language switch is all it needs.
 // - Content text is never parsed as HTML: only <b>…</b> is turned into bold, everything else stays text, and
 //   GitHub descriptions are plain text (they are other people's input for forks and new repositories).
-import { arsenal, contentLang } from './arsenal.js';
+import { arsenal, contentLang, privateWork } from './arsenal.js';
 
 const BASE = new URL('.', import.meta.url);
 const REPOS = (user) => `https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`;
@@ -113,7 +113,8 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .tools summary:hover .tools-pill, .tools summary:focus-visible .tools-pill { transform: translateY(-1px); border-color: #171614; background: #171614; color: #fff; }
 .tools ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin: 6px 0; padding: 0; list-style: none; }
 .tools li { overflow-wrap: anywhere; }
-.tools li a { display: block; font-weight: 650; }
+.tools li a, .tools li strong { display: block; font-weight: 650; }
+.tools .private-title { margin: 14px 0 0; color: var(--muted); font-size: 12px; font-weight: 650; }
 .foot { flex-wrap: wrap; padding: 12px 24px; }
 .foot p { font-size: 12px; }
 .socials {
@@ -230,7 +231,10 @@ class MixoAbout extends HTMLElement {
     close.setAttribute('aria-label', closeLabel);
     close.addEventListener('click', () => this.close());
     const github = `https://github.com/${c.github.user}`;
-    const details = el('details', {}, el('summary', {}, el('h3', {}, el('span', { className: 'tools-pill' }, icon('chevron'), t(c.github.title)))), el('ul', { className: 'repo-list' }));
+    // Private work is listed under the open repositories: named, never linked to its (private) code.
+    const privateList = privateWork(c.github, lang).map((p) => el('li', {}, p.url ? link(p.url, `${p.title} ↗`) : el('strong', { textContent: p.title }), el('span', { textContent: p.blurb })));
+    const details = el('details', {}, el('summary', {}, el('h3', {}, el('span', { className: 'tools-pill' }, icon('chevron'), t(c.github.title)))), el('ul', { className: 'repo-list' }),
+      ...(privateList.length ? [el('h4', { className: 'private-title', textContent: t(c.github.private.title) }), el('ul', { className: 'private-list' }, ...privateList)] : []));
     details.open = this.#dialog.querySelector('details')?.open ?? false;
     const socials = c.links.filter((l) => !l.primary && l.href !== github).map((l) => {
       const label = t(l.label);

@@ -44,7 +44,7 @@ def build():
 
     # Inline only the entry points. The dialog styles and rendering stay in about.js.
     arsenal = read("arsenal.js").replace("export function ", "function ")
-    about = replace_once(read("about.js"), "import { arsenal, contentLang } from './arsenal.js';", "")
+    about = replace_once(read("about.js"), "import { arsenal, contentLang, privateWork } from './arsenal.js';", "")
     about = replace_once(
         about, "fetch(new URL('content.json', BASE)).then((r) => r.json())",
         "Promise.resolve(previewContent)",
