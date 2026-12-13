@@ -468,6 +468,12 @@
     "zh-Hant": "Mixo 應用程式的介面風格，做成 AI 代理技能",
     "ja": "MixoアプリのUIスタイル（エージェントスキル）"
    },
+   "human-code": {
+    "title": "Human Code",
+    "en": "An AI skill that keeps code people can read, find their way around and safely change",
+    "zh-Hant": "讓程式碼保持人看得懂、找得到、改得動的 AI 技能",
+    "ja": "人が読めて、迷わず、安全に直せるコードを保つAIスキル"
+   },
    "claude-pstack-setup": {
     "title": "pstack for Claude Code",
     "en": "Poteto's pstack ported to Claude Code, Codex and other agents",

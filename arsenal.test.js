@@ -53,6 +53,11 @@ test('private work is named, never linked to its code; only an item with its own
   assert.deepEqual(items.filter((i) => i.url).map((i) => i.url), ['https://terra.mixocreative.com/']);
 });
 
+test('every public tool the owner lists has a one-liner in every language (GitHub may have none)', () => {
+  for (const name of ['human-code', 'mixo-app-style', 'cia', 'ecommerce-cia'])
+    for (const lang of ['en', 'zh-Hant', 'ja']) assert.ok(content.github.curated[name]?.[lang], `${name} ${lang}`);
+});
+
 test('page languages map to the three written ones', () => {
   assert.deepEqual(['zh-TW', 'zh-Hant', 'ja-JP', 'en', '', 'fr'].map(contentLang), ['zh-Hant', 'zh-Hant', 'ja', 'en', 'en', 'en']);
 });
