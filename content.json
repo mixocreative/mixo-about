@@ -381,7 +381,9 @@
    "claude-pstack-setup",
    "mixo-ar",
    "comfyui-mixo3dtools",
-   "mixodental"
+   "mixodental",
+   "mixo-about",
+   "mixo-app-style"
   ],
   "curated": {
    "mixodental": {

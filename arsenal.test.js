@@ -29,7 +29,8 @@ test('offline: the curated list, translated', () => {
 });
 
 test('hidden projects stay out of both live and offline lists', () => {
-  const hidden = ['senmori', 'claude-pstack-setup', 'mixo-ar', 'comfyui-mixo3dtools', 'mixodental'];
+  // mixo-about and mixo-app-style are in-house (owner 2026-12-13: "not for other ppl to use").
+  const hidden = ['senmori', 'claude-pstack-setup', 'mixo-ar', 'comfyui-mixo3dtools', 'mixodental', 'mixo-about', 'mixo-app-style'];
   const live = hidden.map((name) => repo(name, '2026-12-01'));
   for (const repos of [live, undefined]) {
     const names = arsenal(content.github, 'en', repos).map((item) => item.name);
