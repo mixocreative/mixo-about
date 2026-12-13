@@ -10,7 +10,7 @@ const repo = (name, pushed, extra = {}) => ({ name, html_url: `https://github.co
 test('live repositories newest first, our translation over GitHub description', () => {
   const list = arsenal(content.github, 'zh-Hant', [repo('mixomesh', '2026-01-01'), repo('brand-new-tool', '2026-12-01')]);
   assert.deepEqual(list.map((i) => i.name), ['brand-new-tool', 'mixomesh']);
-  assert.deepEqual(list.map((i) => i.title), ['Brand New Tool', 'MixoMesh']);
+  assert.deepEqual(list.map((i) => i.title), ['Brand New Tool', content.github.curated.mixomesh.title['zh-Hant']]);
   assert.equal(list[0].blurb, 'brand-new-tool from GitHub');
   assert.equal(list[1].blurb, content.github.curated.mixomesh['zh-Hant']);
 });

@@ -390,20 +390,29 @@
     "ja": "ブラウザで動く無料の樹脂3Dプリント用サポート生成・編集ツール"
    },
    "mixomesh": {
-    "title": "MixoMesh",
-    "en": "Browser 3D model assembly for full-colour 3D printing",
-    "zh-Hant": "為全彩 3D 列印而做的瀏覽器模型組裝工具",
-    "ja": "フルカラー3Dプリント向けのブラウザ組立ツール"
+    "title": {
+     "en": "mixoMesh",
+     "ja": "mixoMesh",
+     "zh-Hant": "mixoMesh 3D 模型組合工具"
+    },
+    "en": "Assembles 3D models in the browser or as a Windows app and exports them for full-colour 3D printing: textured files for UV-inkjet printers, colour groups for filament printers. Works with mixoSpatial, the 3D mouse we built.",
+    "zh-Hant": "在瀏覽器或 Windows 桌面版組合 3D 模型，匯出給全彩 3D 列印：UV 噴墨印表機用的貼圖檔，線材印表機用的分色檔。支援我們自己開發的 3D 滑鼠 mixoSpatial。",
+    "ja": "ブラウザまたはWindowsアプリで3Dモデルを組み合わせ、フルカラー3Dプリント用に書き出します。UVインクジェット向けのテクスチャ付きファイルと、フィラメント向けの色分けファイルに対応。自社開発の3Dマウス mixoSpatial で操作できます。"
    },
    "mixoswatch": {
-    "title": "Mixo Swatch",
-    "en": "Colour engineering between print and screen, with accurate ICC profiles",
-    "zh-Hant": "以精準 ICC 色彩描述檔銜接列印與螢幕的色彩工程工具",
-    "ja": "正確なICCプロファイルで印刷と画面をつなぐカラーエンジニアリング"
+    "title": {
+     "en": "mixoSwatch",
+     "ja": "mixoSwatch",
+     "zh-Hant": "mixoSwatch 彩色列印色準審查工具"
+    },
+    "en": "Checks colour before you print: every swatch goes through a real CMYK ICC profile, with a round-trip colour-error check, and exports files that print and design software can read. For commercial print, screens and full-colour 3D printing.",
+    "zh-Hant": "列印前先確認色準：每個色票都經過真正的 CMYK ICC 色彩描述檔轉換，並檢查來回轉換的色差，匯出印刷與設計軟體讀得懂的檔案。適用於商業印刷、螢幕與全彩 3D 列印。",
+    "ja": "印刷前に色を確かめるツール。すべての色見本を実際のCMYK ICCプロファイルで変換して往復の色差を点検し、印刷・デザインソフトで読めるファイルを書き出します。商業印刷、画面、フルカラー3Dプリントに対応。"
    },
    "mixo3dgen-releases": {
     "title": {
-     "en": "Mixo 3DGEN",
+     "en": "3DGEN",
+     "ja": "3DGEN",
      "zh-Hant": "3DGEN 手機遠端掃描生成 3D（本地 AI 模型）工具"
     },
     "en": "Photos to 3D models on your own PC, free",
@@ -412,7 +421,8 @@
    },
    "mixo-tile-gen": {
     "title": {
-     "en": "Mixo Tile Generator",
+     "en": "Majolica Tile Relief",
+     "ja": "花磚レリーフ",
      "zh-Hant": "花磚浮雕掃描生成 3D（非 AI）工具"
     },
     "en": "A Taiwanese majolica tile photo into a multi-colour printable 3D relief",
@@ -431,7 +441,8 @@
    },
    "twsy": {
     "title": {
-     "en": "Team Taiwan 3D Lettering",
+     "en": "Taiwan: Bold & Brave",
+     "ja": "Taiwan: Bold & Brave",
      "zh-Hant": "台灣尚勇開源字體設計"
     },
     "en": "\"Team Taiwan\" 3D ligature, open source",
@@ -441,6 +452,7 @@
    "cia": {
     "title": {
      "en": "Code Integrity Auditor",
+     "ja": "Code Integrity Auditor",
      "zh-Hant": "Code Integrity Auditor 程式設計管理工具"
     },
     "en": "Code Integrity Auditor: an AI skill that audits how any codebase is wired",
@@ -449,7 +461,8 @@
    },
    "ecommerce-cia": {
     "title": {
-     "en": "Taiwan E-Commerce Integration",
+     "en": "ecommerce-cia",
+     "ja": "ecommerce-cia",
      "zh-Hant": "ecommerce-cia 台灣電商金流架設工具"
     },
     "en": "Taiwan e-commerce payment integration and audit, as an AI skill",
@@ -469,10 +482,14 @@
     "ja": "MixoアプリのUIスタイル（エージェントスキル）"
    },
    "human-code": {
-    "title": "Human Code",
-    "en": "An AI skill that keeps code people can read, find their way around and safely change",
-    "zh-Hant": "讓程式碼保持人看得懂、找得到、改得動的 AI 技能",
-    "ja": "人が読めて、迷わず、安全に直せるコードを保つAIスキル"
+    "title": {
+     "en": "Human Code",
+     "ja": "Human Code",
+     "zh-Hant": "Human Code AI 編程人類可讀性審查工具"
+    },
+    "en": "An AI skill that keeps AI-written code readable for people: one job per module, comments that name the trap, docs that change with the code, and every screen and step findable by name.",
+    "zh-Hant": "讓 AI 寫的程式碼人也讀得懂的 AI skill：一個模組只做一件事、註解寫出陷阱、文件跟著程式一起更新，每個畫面與步驟都能用名字找到。",
+    "ja": "AIが書いたコードを人が読める状態に保つAIスキル。1モジュール1役割、落とし穴を書くコメント、コードと一緒に更新するドキュメント、すべての画面とステップを名前で探せる仕組み。"
    },
    "claude-pstack-setup": {
     "title": "pstack for Claude Code",
