@@ -63,37 +63,29 @@ It is a standard custom element, so any framework renders it as a plain tag. Loa
   `<mixo-about open-on-launch ref="about" />` and `this.$refs.about.open()`.
 - **Svelte / plain HTML**: use the tag as is.
 - **Electron / Tauri / any webview**: the same two lines work if the window may load
-  `https://mixocreative.github.io` and `https://api.github.com`. An app that must run fully offline can vendor a copy
+  `https://mixocreative.github.io`. An app that must run fully offline can vendor a copy
   of `about.js`, `arsenal.js`, `content.json` and `assets/` and point the `<script>` at it; that copy no longer
   updates by itself, so say so in the app's README.
-- **Content-Security-Policy**: allow `https://mixocreative.github.io` in `script-src`, `connect-src` and `img-src`,
-  and `https://api.github.com` in `connect-src` (the live repo list). Without the GitHub one the dialog still works
-  and shows the curated list.
+- **Content-Security-Policy**: allow `https://mixocreative.github.io` in `script-src`, `connect-src` and `img-src`.
 
 ## Change it
 
 - **Text, links, badges**: `content.json`. Every translated text is `{ "en", "zh-Hant", "ja" }` and is shown as plain text.
 - **Profile and experience**: `profile` and `strengths` in `content.json` use the portrait, a tightly cropped signature SVG, and six gold credential images from the Mixoweb About page (`S:\ai\mixoweb\assets\img`). The signature also has a transparent PNG in `assets/`. Additional experience uses gold SVG icons. The Jewellery Institute, WSET, and Hong Kong Academy for Performing Arts marks are traced from Adrian's supplied logos; the Tencent mark is traced from [Tencent's media library](https://www.tencent.com/newsroom/media-resources/logos/). All assets live in `assets/` so the dialog and offline preview remain self-contained.
 - **Profile logos**: The Cults mark and wordmark are vector-traced from page 1 of [Cults' own presentation](https://files.cults3d.com/files/press/Cults-Presentation.pdf); Behance uses the [Simple Icons Behance mark](https://github.com/simple-icons/simple-icons/blob/develop/icons/behance.svg). Both SVG files are bundled in `assets/` and embedded in the offline preview.
-- **Open tools list**: read live from GitHub (public, not archived, newest activity first). A new public repository
-  appears on its own. `github.curated` gives known ones a title and translated one-liner, and is the list shown when
-  GitHub cannot be reached; `github.exclude` hides one. Forks only show when curated. Rules: `arsenal.js`.
-  A curated `title` is one string, or `{ "en": ..., "zh-Hant": ... }` when a tool has its own Chinese name (the
-  owner's names, 2026-12-13, same as mixocreative.com/zh/about).
-- **Private tools**: `github.private` lists work whose code is private (mixoDental, mixoTerra, mixoSpatial, Senmori
-  Lead Engine, MIXO Social Automator), worded as on the website's About page. Each is named and described, never
-  linked to its repository; only an item with its own public app address (`site`, today only mixoTerra) links, and
-  `arsenal.test.js` fails if any item points at github.com.
-- **Tool pictures**: a curated or private item's `image` (`assets/tools/*.webp`) is the same picture as its card on
-  mixocreative.com/about, cropped 3:2 to 240x160 (a few KB each) and shown as a thumbnail beside the name. When the
-  site's picture changes, copy it again. `arsenal.test.js` fails if a shown tool has no picture or the file is missing
-  (AI Task Delegation is the one exception: it has no About card).
+- **Projects list**: `projects` in `content.json` is the mixocreative.com About page's project cards, in its order,
+  with its words (`title`, an optional `subtitle` such as a tool's Chinese name, `blurb`) and its pictures
+  (`assets/tools/*.webp`, the same pictures cropped 3:2 to 480x320). It is copied from the website's About cards, not
+  written here: when the About page changes, copy it again and update the order in `arsenal.test.js`. `url` is set only
+  for an open repository or a public app (mixoTerra, mixocreative.com); private work is named, never linked to its code,
+  and the tests fail if it is. In-house tools (mixo-about, mixo-app-style) are not projects and never show.
+  Rules: `arsenal.js`.
 - **Look**: `about.js` (`STYLE`). The dialog uses a shadow root so host app styles do not affect it.
 
 ## Check
 
 ```sh
-node --test          # list rules, and every text present in all three languages
+node --test          # projects list, and every text present in all three languages
 python -m http.server 8799   # then open http://localhost:8799/?lang=ja
 ```
 
@@ -119,7 +111,7 @@ HTML file whose path it prints. Each build gets a fresh timestamped URL as well 
 so an in-app browser won't reuse a cached preview. It opens the studio introduction in Traditional
 Chinese by default. Close the dialog to change the language, or use
 `?lang=ja` for the Japanese preview. The file runs offline
-with the curated repository list and embedded artwork.
+with the projects list and embedded artwork.
 
 Edit `about.js` for the modal layout and CSS, `content.json` for copy and links,
 and `index.html` for the preview page. Run the builder again after editing.

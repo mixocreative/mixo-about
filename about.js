@@ -9,11 +9,10 @@
 // - It draws in a shadow root on purpose: the host app's CSS must not restyle it, and its CSS must not leak out.
 // - The language follows <html lang> (watched), so the host's own language switch is all it needs.
 // - Content text is never parsed as HTML: only <b>…</b> is turned into bold, everything else stays text, and
-//   GitHub descriptions are plain text (they are other people's input for forks and new repositories).
-import { arsenal, contentLang, privateWork } from './arsenal.js';
+//   project texts are plain text.
+import { contentLang, projects } from './arsenal.js';
 
 const BASE = new URL('.', import.meta.url);
-const REPOS = (user) => `https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`;
 
 const STYLE = `
 :host { all: initial; }
@@ -111,13 +110,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .tools summary h3::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
 .tools-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid transparent; border-radius: 999px; color: var(--ink); white-space: nowrap; transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
 .tools summary:hover .tools-pill, .tools summary:focus-visible .tools-pill { transform: translateY(-1px); border-color: #171614; background: #171614; color: #fff; }
-.tools ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin: 6px 0; padding: 0; list-style: none; }
-.tools li { overflow-wrap: anywhere; }
-.tools li:has(.tool-thumb) { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 2px 12px; align-content: start; }
-.tools li:has(.tool-thumb) > :not(.tool-thumb) { grid-column: 2; }
-.tool-thumb { grid-row: 1 / span 2; width: 88px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; background: var(--line); }
-.tools li a, .tools li strong { display: block; font-weight: 650; }
-.tools .private-title { margin: 14px 0 0; color: var(--muted); font-size: 12px; font-weight: 650; }
+.project-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px; margin: 12px 0 6px; padding: 0; list-style: none; }
+.project-list li { display: flex; flex-direction: column; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.project-shot { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--line); }
+.project-list a, .project-list strong { font-weight: 650; line-height: 1.3; }
+.project-list small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.project-list span { color: var(--muted); font-size: 13px; line-height: 1.5; }
 .foot { flex-wrap: wrap; padding: 12px 24px; }
 .foot p { font-size: 12px; }
 .socials {
@@ -154,7 +152,8 @@ a { color: var(--accent); text-underline-offset: 3px; }
   .hero-wordmarks { gap: 5px 8px; }
   .hero-wordmarks img:first-child { height: 30px; }
   .hero-wordmarks img:last-child { height: 22px; }
-  .cards, .strength-grid, .tools ul { grid-template-columns: 1fr; }
+  .cards, .strength-grid { grid-template-columns: 1fr; }
+  .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
   .profile { grid-template-columns: 76px minmax(0, 1fr); }
   .profile .portrait { width: 76px; height: 76px; }
   .profile .signature { width: 76px; }
@@ -186,8 +185,6 @@ function icon(name) {
 
 const el = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
 const link = (href, ...children) => el('a', { href, target: '_blank', rel: 'noopener' }, ...children);
-// The tool's About-card picture beside its name; decorative (the name says what it is), so alt is empty.
-const thumb = (item) => (item.image ? [el('img', { className: 'tool-thumb', src: new URL(item.image, BASE).href, alt: '', loading: 'lazy', width: 88, height: 59 })] : []);
 
 function iconLink(href, label, name) {
   const anchor = link(href, icon(name));
@@ -198,7 +195,7 @@ function iconLink(href, label, name) {
 }
 
 class MixoAbout extends HTMLElement {
-  #content; #repos; #dialog;
+  #content; #dialog;
 
   connectedCallback() {
     if (this.shadowRoot) return;
@@ -215,10 +212,6 @@ class MixoAbout extends HTMLElement {
       this.#content = content;
       this.#render();
       if (this.hasAttribute('open-on-launch')) this.open();
-      // 60 unauthenticated calls an hour per address: a refused or failed call keeps the curated list.
-      return fetch(REPOS(content.github.user)).then((r) => (r.ok ? r.json() : undefined)).then((repos) => {
-        if (Array.isArray(repos)) { this.#repos = repos; this.#renderRepos(); }
-      });
     }).catch((error) => console.warn('mixo-about: content not loaded', error));
   }
 
@@ -236,10 +229,13 @@ class MixoAbout extends HTMLElement {
     close.setAttribute('aria-label', closeLabel);
     close.addEventListener('click', () => this.close());
     const github = `https://github.com/${c.github.user}`;
-    // Private work is listed under the open repositories: named, never linked to its (private) code.
-    const privateList = privateWork(c.github, lang).map((p) => el('li', {}, ...thumb(p), p.url ? link(p.url, `${p.title} ↗`) : el('strong', { textContent: p.title }), el('span', { textContent: p.blurb })));
-    const details = el('details', {}, el('summary', {}, el('h3', {}, el('span', { className: 'tools-pill' }, icon('chevron'), t(c.github.title)))), el('ul', { className: 'repo-list' }),
-      ...(privateList.length ? [el('h4', { className: 'private-title', textContent: t(c.github.private.title) }), el('ul', { className: 'private-list' }, ...privateList)] : []));
+    // One card per About-page project. Private work has no url: named, never linked to its (private) code.
+    const cards = projects(c, lang).map((p) => el('li', {},
+      el('img', { className: 'project-shot', src: new URL(p.image, BASE).href, alt: '', loading: 'lazy', width: 480, height: 320 }),
+      p.url ? link(p.url, `${p.title} ↗`) : el('strong', { textContent: p.title }),
+      ...(p.subtitle ? [el('small', { textContent: p.subtitle })] : []), el('span', { textContent: p.blurb })));
+    const details = el('details', {}, el('summary', {}, el('h3', {}, el('span', { className: 'tools-pill' }, icon('chevron'), t(c.github.title)))),
+      el('ul', { className: 'project-list' }, ...cards));
     details.open = this.#dialog.querySelector('details')?.open ?? false;
     const socials = c.links.filter((l) => !l.primary && l.href !== github).map((l) => {
       const label = t(l.label);
@@ -304,13 +300,6 @@ class MixoAbout extends HTMLElement {
       el('section', { className: 'tools' }, details, iconLink(github, t(c.github.all), 'github')),
       el('footer', { className: 'foot' }, el('p', { textContent: c.foot }))
     );
-    this.#renderRepos();
-  }
-
-  #renderRepos() {
-    const lang = contentLang(document.documentElement.lang);
-    this.#dialog.querySelector('.repo-list').replaceChildren(...arsenal(this.#content.github, lang, this.#repos)
-      .map((r) => el('li', {}, ...thumb(r), link(r.url, r.title), el('span', { textContent: r.blurb }))));
   }
 }
 

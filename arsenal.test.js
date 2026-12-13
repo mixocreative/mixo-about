@@ -1,76 +1,43 @@
-// node --test: the list rules and that content.json carries every field the dialog reads, in all three languages.
+// node --test: the Projects list and that content.json carries every field the dialog reads, in all three languages.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { arsenal, contentLang, privateWork } from './arsenal.js';
+import { contentLang, projects } from './arsenal.js';
 
 const content = JSON.parse(readFileSync(new URL('content.json', import.meta.url), 'utf8'));
-const repo = (name, pushed, extra = {}) => ({ name, html_url: `https://github.com/mixocreative/${name}`, description: `${name} from GitHub`, fork: false, archived: false, pushed_at: pushed, ...extra });
 
-test('live repositories newest first, our translation over GitHub description', () => {
-  const list = arsenal(content.github, 'zh-Hant', [repo('mixomesh', '2026-01-01'), repo('brand-new-tool', '2026-12-01')]);
-  assert.deepEqual(list.map((i) => i.name), ['brand-new-tool', 'mixomesh']);
-  assert.deepEqual(list.map((i) => i.title), ['Brand New Tool', content.github.curated.mixomesh.title['zh-Hant']]);
-  assert.equal(list[0].blurb, 'brand-new-tool from GitHub');
-  assert.equal(list[1].blurb, content.github.curated.mixomesh['zh-Hant']);
+// Owner 2026-12-13: "Projects" lists what mixocreative.com/about shows, in its order. If the About page changes,
+// regenerate content.json from it and update this list in the same commit.
+test('the projects are the About page cards, in its order', () => {
+  assert.deepEqual(projects(content, 'en').map((p) => p.key), ['website', 'mixodental', 'mixoterra', '3dgen', 'tile', 'mixomesh',
+    'mixospatial', 'mixoswatch', 'senmori-leads', 'mixo-sns', 'ecommerce-cia', 'cia', 'human-code', 'twsy']);
 });
 
-test('excluded, archived, private and uncurated forks are left out; a curated fork stays', () => {
-  const github = { ...content.github, curated: { ...content.github.curated, 'maintained-fork': { en: 'Maintained fork' } } };
-  const list = arsenal(github, 'en', [repo('pussnpooch', '2026-01-01'), repo('old', '2026-01-01', { archived: true }),
-    repo('secret', '2026-01-01', { private: true }), repo('someone-elses', '2026-01-01', { fork: true }), repo('maintained-fork', '2026-01-01', { fork: true })]);
-  assert.deepEqual(list.map((i) => i.name), ['maintained-fork']);
+test('in-house tools never show (owner 2026-12-13: "not for other ppl to use")', () => {
+  const keys = projects(content, 'en').map((p) => p.key);
+  for (const hidden of ['mixo-about', 'mixo-app-style']) assert.ok(!keys.includes(hidden), hidden);
 });
 
-test('offline: the curated list, translated', () => {
-  const list = arsenal(content.github, 'ja');
-  assert.equal(list.length, Object.keys(content.github.curated).filter((name) => !content.github.exclude.includes(name)).length);
-  assert.ok(list.every((i) => i.blurb));
+test('private work is named, never linked to its code; links go only to open repositories or the app itself', () => {
+  const urls = Object.fromEntries(projects(content, 'en').map((p) => [p.key, p.url]));
+  for (const key of ['mixodental', '3dgen', 'mixospatial', 'senmori-leads', 'mixo-sns']) assert.equal(urls[key], undefined, key);
+  assert.equal(urls.mixoterra, 'https://terra.mixocreative.com/');
+  assert.equal(urls.website, 'https://mixocreative.com/');
+  for (const [key, url] of Object.entries(urls)) assert.ok(!url || url.startsWith('https://'), key);
 });
 
-test('hidden projects stay out of both live and offline lists', () => {
-  // mixo-about and mixo-app-style are in-house (owner 2026-12-13: "not for other ppl to use").
-  const hidden = ['senmori', 'claude-pstack-setup', 'mixo-ar', 'comfyui-mixo3dtools', 'mixodental', 'mixo-about', 'mixo-app-style'];
-  const live = hidden.map((name) => repo(name, '2026-12-01'));
-  for (const repos of [live, undefined]) {
-    const names = arsenal(content.github, 'en', repos).map((item) => item.name);
-    for (const name of hidden) assert.ok(!names.includes(name), name);
-  }
+test('every project has a title and one-liner in every language, and a picture that exists', () => {
+  for (const lang of ['en', 'zh-Hant', 'ja'])
+    for (const p of projects(content, lang)) assert.ok(p.title && p.blurb && p.image, `${p.key} ${lang}`);
+  // A picture path that 404s is a silent blank square.
+  for (const p of content.projects) readFileSync(new URL(p.image, import.meta.url));
 });
 
-test('a curated title may differ per language (the owner names tools in Chinese differently)', () => {
-  const github = { ...content.github, curated: { tool: { title: { en: 'Tool', 'zh-Hant': '工具名稱' }, en: 'x', 'zh-Hant': 'y', ja: 'z' } } };
-  const [zh] = arsenal(github, 'zh-Hant', [repo('tool', '2026-12-01')]);
-  const [ja] = arsenal(github, 'ja', [repo('tool', '2026-12-01')]);
-  assert.equal(zh.title, '工具名稱');
-  assert.equal(ja.title, 'Tool', 'a language without its own title falls back to English');
+test('a missing translation falls back to English; a missing subtitle to none', () => {
+  const one = { projects: [{ key: 'x', title: { en: 'Tool' }, subtitle: { 'zh-Hant': '工具' }, blurb: { en: 'b' }, image: 'i' }] };
+  assert.deepEqual(projects(one, 'ja')[0], { key: 'x', url: undefined, image: 'i', title: 'Tool', subtitle: '', blurb: 'b' });
+  assert.equal(projects(one, 'zh-Hant')[0].subtitle, '工具');
 });
-
-test('private work is named, never linked to its code; only an item with its own app address links', () => {
-  const items = privateWork(content.github, 'zh-Hant');
-  assert.ok(items.length >= 5);
-  assert.ok(items.every((i) => i.title && i.blurb));
-  for (const i of items) assert.ok(!i.url || !i.url.includes('github.com'), `${i.title} links to its private repository`);
-  assert.deepEqual(items.filter((i) => i.url).map((i) => i.url), ['https://terra.mixocreative.com/']);
-});
-
-test('every public tool the owner lists has a one-liner in every language (GitHub may have none)', () => {
-  for (const name of ['human-code', 'mixo-app-style', 'cia', 'ecommerce-cia'])
-    for (const lang of ['en', 'zh-Hant', 'ja']) assert.ok(content.github.curated[name]?.[lang], `${name} ${lang}`);
-});
-
-// Owner 2026-12-13: the dialog shows the same pictures as the mixocreative.com About cards. A row without one
-// looks unfinished, and a picture path that 404s is a silent blank square.
-test('every shown tool and every private project has a picture that exists', () => {
-  const shown = [...arsenal(content.github, 'en'), ...privateWork(content.github, 'en')]
-    .filter((i) => i.name !== 'token-economy-delegation'); // a process skill with no About card, so no picture
-  assert.ok(shown.length >= 12);
-  for (const i of shown) {
-    assert.ok(i.image, `${i.title} has no picture`);
-    readFileSync(new URL(i.image, import.meta.url));
-  }
-});
-
 test('page languages map to the three written ones', () => {
   assert.deepEqual(['zh-TW', 'zh-Hant', 'ja-JP', 'en', '', 'fr'].map(contentLang), ['zh-Hant', 'zh-Hant', 'ja', 'en', 'en', 'en']);
 });
@@ -80,8 +47,7 @@ test('content.json has every text in en, zh-Hant and ja, and the files it points
     content.strengths.title, ...content.strengths.items.flatMap((item) => [item.title, item.body]), content.work.title,
     ...content.work.cards.flatMap((card) => [card.title, card.body]), ...content.badges.map((b) => b.label), content.github.title, content.github.all,
     ...content.links.map((l) => l.label),
-    ...Object.values(content.github.curated), content.github.private.title,
-    ...content.github.private.items.map((item) => item.blurb)]; // titles may be one name for all languages (mixoTerra)
+    content.github.title]; // project texts: the test above
   for (const text of texts) for (const lang of ['en', 'zh-Hant', 'ja']) assert.ok(text[lang], `missing ${lang}: ${JSON.stringify(text).slice(0, 60)}`);
   assert.equal(content.links.find((link) => link.primary).href, 'https://mixocreative.com/');
   assert.equal(content.profile.signature, 'assets/signature.svg');

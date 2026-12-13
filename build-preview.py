@@ -22,7 +22,7 @@ def replace_once(source, old, new):
 
 def image_url(filename):
     data = base64.b64encode((ROOT / filename).read_bytes()).decode("ascii")
-    mime = {".svg": "image/svg+xml", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}[Path(filename).suffix.lower()]
+    mime = {".svg": "image/svg+xml", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}[Path(filename).suffix.lower()]
     return f"data:{mime};base64,{data}"
 
 
@@ -38,20 +38,18 @@ def build():
         item["images"] = [image_url(src) for src in item["images"]]
     for card in content["work"]["cards"]:
         card["icon"] = image_url(card["icon"])
+    for project in content["projects"]:
+        project["image"] = image_url(project["image"])
     for link in content["links"]:
         if "icon" in link:
             link["icon"] = image_url(link["icon"])
 
     # Inline only the entry points. The dialog styles and rendering stay in about.js.
     arsenal = read("arsenal.js").replace("export function ", "function ")
-    about = replace_once(read("about.js"), "import { arsenal, contentLang, privateWork } from './arsenal.js';", "")
+    about = replace_once(read("about.js"), "import { contentLang, projects } from './arsenal.js';", "")
     about = replace_once(
         about, "fetch(new URL('content.json', BASE)).then((r) => r.json())",
         "Promise.resolve(previewContent)",
-    )
-    about = replace_once(
-        about, "return fetch(REPOS(content.github.user))",
-        "if (location.protocol === 'file:') return;\n      return fetch(REPOS(content.github.user))",
     )
     embedded = json.dumps(content, ensure_ascii=False).replace("<", "\\u003c")
     script = f"const previewContent = {embedded};\n{arsenal}\n{about}"
