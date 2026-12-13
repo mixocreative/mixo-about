@@ -113,6 +113,9 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .tools summary:hover .tools-pill, .tools summary:focus-visible .tools-pill { transform: translateY(-1px); border-color: #171614; background: #171614; color: #fff; }
 .tools ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin: 6px 0; padding: 0; list-style: none; }
 .tools li { overflow-wrap: anywhere; }
+.tools li:has(.tool-thumb) { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 2px 12px; align-content: start; }
+.tools li:has(.tool-thumb) > :not(.tool-thumb) { grid-column: 2; }
+.tool-thumb { grid-row: 1 / span 2; width: 88px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; background: var(--line); }
 .tools li a, .tools li strong { display: block; font-weight: 650; }
 .tools .private-title { margin: 14px 0 0; color: var(--muted); font-size: 12px; font-weight: 650; }
 .foot { flex-wrap: wrap; padding: 12px 24px; }
@@ -183,6 +186,8 @@ function icon(name) {
 
 const el = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
 const link = (href, ...children) => el('a', { href, target: '_blank', rel: 'noopener' }, ...children);
+// The tool's About-card picture beside its name; decorative (the name says what it is), so alt is empty.
+const thumb = (item) => (item.image ? [el('img', { className: 'tool-thumb', src: new URL(item.image, BASE).href, alt: '', loading: 'lazy', width: 88, height: 59 })] : []);
 
 function iconLink(href, label, name) {
   const anchor = link(href, icon(name));
@@ -232,7 +237,7 @@ class MixoAbout extends HTMLElement {
     close.addEventListener('click', () => this.close());
     const github = `https://github.com/${c.github.user}`;
     // Private work is listed under the open repositories: named, never linked to its (private) code.
-    const privateList = privateWork(c.github, lang).map((p) => el('li', {}, p.url ? link(p.url, `${p.title} ↗`) : el('strong', { textContent: p.title }), el('span', { textContent: p.blurb })));
+    const privateList = privateWork(c.github, lang).map((p) => el('li', {}, ...thumb(p), p.url ? link(p.url, `${p.title} ↗`) : el('strong', { textContent: p.title }), el('span', { textContent: p.blurb })));
     const details = el('details', {}, el('summary', {}, el('h3', {}, el('span', { className: 'tools-pill' }, icon('chevron'), t(c.github.title)))), el('ul', { className: 'repo-list' }),
       ...(privateList.length ? [el('h4', { className: 'private-title', textContent: t(c.github.private.title) }), el('ul', { className: 'private-list' }, ...privateList)] : []));
     details.open = this.#dialog.querySelector('details')?.open ?? false;
@@ -305,7 +310,7 @@ class MixoAbout extends HTMLElement {
   #renderRepos() {
     const lang = contentLang(document.documentElement.lang);
     this.#dialog.querySelector('.repo-list').replaceChildren(...arsenal(this.#content.github, lang, this.#repos)
-      .map((r) => el('li', {}, link(r.url, r.title), el('span', { textContent: r.blurb }))));
+      .map((r) => el('li', {}, ...thumb(r), link(r.url, r.title), el('span', { textContent: r.blurb }))));
   }
 }
 

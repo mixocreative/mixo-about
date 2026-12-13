@@ -21,22 +21,23 @@ function localTitle(title, lang) {
 /**
  * Private work: named and described, never linked to its code (the repositories are private). Only an item with
  * its own public app address (`site`) links, and it links there.
- * @returns {{ title: string, url?: string, blurb: string }[]}
+ * @returns {{ title: string, url?: string, blurb: string, image?: string }[]}
  */
 export function privateWork(github, lang) {
-  return (github.private?.items ?? []).map((i) => ({ title: localTitle(i.title, lang), url: i.site, blurb: i.blurb[lang] ?? i.blurb.en }));
+  return (github.private?.items ?? []).map((i) => ({ title: localTitle(i.title, lang), url: i.site, blurb: i.blurb[lang] ?? i.blurb.en, image: i.image }));
 }
 
 /**
  * @param {{ user: string, exclude: string[], curated: Record<string, {title?: string} & Record<string, string>> }} github content.json's github block
  * @param {string} lang one of en, zh-Hant, ja
  * @param {Array<{name: string, html_url: string, description: string | null, fork: boolean, archived: boolean, private?: boolean, pushed_at: string}>} [repos] GitHub's listing
- * @returns {{ name: string, title: string, url: string, blurb: string }[]}
+ * @returns {{ name: string, title: string, url: string, blurb: string, image?: string }[]} image: the same picture as the
+ *   tool's mixocreative.com About card, relative to this repository
  */
 export function arsenal(github, lang, repos) {
   const curated = github.curated ?? {};
   const exclude = new Set(github.exclude ?? []);
-  const item = (name, url, description) => ({ name, url, title: localTitle(curated[name]?.title, lang) ?? displayName(name), blurb: curated[name]?.[lang] ?? description ?? '' });
+  const item = (name, url, description) => ({ name, url, title: localTitle(curated[name]?.title, lang) ?? displayName(name), blurb: curated[name]?.[lang] ?? description ?? '', image: curated[name]?.image });
   if (!repos?.length) {
     return Object.keys(curated)
       .filter((name) => !exclude.has(name))

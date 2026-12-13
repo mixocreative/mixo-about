@@ -84,6 +84,10 @@ It is a standard custom element, so any framework renders it as a plain tag. Loa
   Lead Engine, MIXO Social Automator), worded as on the website's About page. Each is named and described, never
   linked to its repository; only an item with its own public app address (`site`, today only mixoTerra) links, and
   `arsenal.test.js` fails if any item points at github.com.
+- **Tool pictures**: a curated or private item's `image` (`assets/tools/*.webp`) is the same picture as its card on
+  mixocreative.com/about, cropped 3:2 to 240x160 (a few KB each) and shown as a thumbnail beside the name. When the
+  site's picture changes, copy it again. `arsenal.test.js` fails if a shown tool has no picture or the file is missing
+  (AI Task Delegation is the one exception: it has no About card).
 - **Look**: `about.js` (`STYLE`). The dialog uses a shadow root so host app styles do not affect it.
 
 ## Check

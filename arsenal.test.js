@@ -59,6 +59,18 @@ test('every public tool the owner lists has a one-liner in every language (GitHu
     for (const lang of ['en', 'zh-Hant', 'ja']) assert.ok(content.github.curated[name]?.[lang], `${name} ${lang}`);
 });
 
+// Owner 2026-12-13: the dialog shows the same pictures as the mixocreative.com About cards. A row without one
+// looks unfinished, and a picture path that 404s is a silent blank square.
+test('every shown tool and every private project has a picture that exists', () => {
+  const shown = [...arsenal(content.github, 'en'), ...privateWork(content.github, 'en')]
+    .filter((i) => i.name !== 'token-economy-delegation'); // a process skill with no About card, so no picture
+  assert.ok(shown.length >= 12);
+  for (const i of shown) {
+    assert.ok(i.image, `${i.title} has no picture`);
+    readFileSync(new URL(i.image, import.meta.url));
+  }
+});
+
 test('page languages map to the three written ones', () => {
   assert.deepEqual(['zh-TW', 'zh-Hant', 'ja-JP', 'en', '', 'fr'].map(contentLang), ['zh-Hant', 'zh-Hant', 'ja', 'en', 'en', 'en']);
 });
