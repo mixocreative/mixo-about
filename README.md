@@ -74,9 +74,10 @@ It is a standard custom element, so any framework renders it as a plain tag. Loa
 - **Profile and experience**: `profile` and `strengths` in `content.json` use the portrait, a tightly cropped signature SVG, and six gold credential images from the Mixoweb About page (`S:\ai\mixoweb\assets\img`). The signature also has a transparent PNG in `assets/`. Additional experience uses gold SVG icons. The Jewellery Institute, WSET, and Hong Kong Academy for Performing Arts marks are traced from Adrian's supplied logos; the Tencent mark is traced from [Tencent's media library](https://www.tencent.com/newsroom/media-resources/logos/). All assets live in `assets/` so the dialog and offline preview remain self-contained.
 - **Profile logos**: The Cults mark and wordmark are vector-traced from page 1 of [Cults' own presentation](https://files.cults3d.com/files/press/Cults-Presentation.pdf); Behance uses the [Simple Icons Behance mark](https://github.com/simple-icons/simple-icons/blob/develop/icons/behance.svg). Both SVG files are bundled in `assets/` and embedded in the offline preview.
 - **Projects list**: `projects` in `content.json` is the mixocreative.com About page's project cards, in its order,
-  with its words (`title`, an optional `subtitle` such as a tool's Chinese name, `blurb`) and its pictures
+  with its names (`title`, an optional `subtitle` such as a tool's Chinese name) and its pictures
   (`assets/tools/*.webp`, the same pictures cropped 3:2 to 480x320). It is copied from the website's About cards, not
-  written here: when the About page changes, copy it again and update the order in `arsenal.test.js`. `url` is set only
+  written here; the `blurb` one-liners are the exception, shortened for the dialog to one sentence of even length (owner,
+  2026-12-13: 12-17 English words). When the About page changes, copy it again and update the order in `arsenal.test.js`. `url` is set only
   for an open repository or a public app (mixoTerra, mixocreative.com); private work is named, never linked to its code,
   and the tests fail if it is. In-house tools (mixo-about, mixo-app-style) are not projects and never show.
   Rules: `arsenal.js`.

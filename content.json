@@ -391,9 +391,9 @@
     "ja": "mixocreative.com"
    },
    "blurb": {
-    "en": "Designed, built and run by one designer working with AI coding agents: three languages, Taiwan and international payments, convenience-store pickup, and more than 10,000 automated checks before every release.",
-    "zh-Hant": "由一位設計師與 AI 程式代理一起設計、開發與營運：三種語言、台灣與國際金流、超商取貨，每次上線前都跑超過一萬項自動檢查。",
-    "ja": "デザイナー1人がAIコーディングエージェントと設計・開発・運営。3言語、台湾と海外の決済、コンビニ受け取りに対応し、リリースのたびに1万件以上の自動チェックを行います。"
+    "en": "Our shop and studio site, designed, built and run by one designer with AI coding agents.",
+    "zh-Hant": "由一位設計師與 AI 代理一起設計、開發並營運的三語商店與工作室網站。",
+    "ja": "デザイナー1人がAIエージェントと設計・開発・運営する、3言語のショップ兼スタジオサイト。"
    },
    "image": "assets/tools/website-screen.webp",
    "url": "https://mixocreative.com/"
@@ -409,9 +409,9 @@
     "zh-Hant": "牙科模型支撐生成工具"
    },
    "blurb": {
-    "en": "Free resin 3D-print supports made in the browser: automatic, tree and manual supports, STL export, and your files never leave your computer.",
-    "zh-Hant": "在瀏覽器裡免費產生光固化 3D 列印支撐：自動、樹狀與手動支撐，匯出 STL，檔案不會離開你的電腦。",
-    "ja": "ブラウザで作る無料のレジン3Dプリント用サポート。自動・ツリー・手動のサポートとSTL書き出しに対応し、ファイルはパソコンの外に出ません。"
+    "en": "Free resin 3D-print supports made in the browser; your files never leave your computer.",
+    "zh-Hant": "在瀏覽器免費產生光固化 3D 列印支撐，檔案不會離開你的電腦。",
+    "ja": "ブラウザで作る無料のレジン3Dプリント用サポート。ファイルはパソコンの外に出ません。"
    },
    "image": "assets/tools/mixodental-screen.webp"
   },
@@ -423,9 +423,9 @@
     "ja": "mixoTerra"
    },
    "blurb": {
-    "en": "Cut a piece of Taiwan out of a live 3D map, terrain and buildings included, and turn it into a watertight model ready to print.",
-    "zh-Hant": "從即時 3D 地圖切下一塊台灣，連同地形與建築，變成可以直接列印的封閉模型。",
-    "ja": "台湾のライブ3Dマップから地形や建物ごと一部を切り出し、そのまま印刷できる水密モデルにします。"
+    "en": "Cut any piece of Taiwan from a live 3D map and turn it into a printable model.",
+    "zh-Hant": "從即時 3D 地圖切下任何一塊台灣，變成可以列印的模型。",
+    "ja": "台湾のライブ3Dマップから好きな場所を切り出し、印刷できるモデルにします。"
    },
    "image": "assets/tools/mixoterra-screen.webp",
    "url": "https://terra.mixocreative.com/"
@@ -441,9 +441,9 @@
     "zh-Hant": "手機遠端掃描生成 3D（本地 AI 模型）工具"
    },
    "blurb": {
-    "en": "Turns photos into a 3D model on your own computer. Private for now.",
-    "zh-Hant": "在自己的電腦上，用照片生成 3D 模型。目前尚未公開。",
-    "ja": "写真から3Dモデルを自分のパソコン上で生成するツール。現在は非公開です。"
+    "en": "Scan an object with your phone, and your own computer turns the photos into a 3D model.",
+    "zh-Hant": "用手機掃描物件，在自己的電腦上把照片生成 3D 模型。",
+    "ja": "スマホで撮った写真から、自分のパソコンで3Dモデルを生成します。"
    },
    "image": "assets/tools/3dgen-illustration.webp"
   },
@@ -458,9 +458,9 @@
     "zh-Hant": "（非 AI）工具"
    },
    "blurb": {
-    "en": "Turns a photo of a Taiwanese majolica tile (花磚) into a multi-colour 3D relief ready to print.",
-    "zh-Hant": "把一張台灣花磚的照片，變成可以列印的多色 3D 浮雕。",
-    "ja": "台湾のマジョリカタイル（花磚）の写真から、印刷できる多色の3Dレリーフを作ります。"
+    "en": "Turns a photo of a Taiwanese majolica tile into a multi-colour relief ready to print.",
+    "zh-Hant": "把一張台灣花磚照片，變成可多色 3D 列印的浮雕。",
+    "ja": "台湾の花磚（マジョリカタイル）の写真を、多色3Dプリント用のレリーフにします。"
    },
    "image": "assets/tools/tile-relief.webp",
    "url": "https://github.com/mixocreative/mixo-tile-gen"
@@ -476,9 +476,9 @@
     "zh-Hant": "3D 模型組合工具"
    },
    "blurb": {
-    "en": "Assembles 3D models in the browser or as a Windows app and exports them for full-colour 3D printing: textured files for UV-inkjet printers, colour groups for filament printers. Works with mixoSpatial, the 3D mouse we built.",
-    "zh-Hant": "在瀏覽器或 Windows 桌面版組合 3D 模型，匯出給全彩 3D 列印：UV 噴墨印表機用的貼圖檔，線材印表機用的分色檔。支援我們自己開發的 3D 滑鼠 mixoSpatial。",
-    "ja": "ブラウザまたはWindowsアプリで3Dモデルを組み合わせ、フルカラー3Dプリント用に書き出します。UVインクジェット向けのテクスチャ付きファイルと、フィラメント向けの色分けファイルに対応。自社開発の3Dマウス mixoSpatial で操作できます。"
+    "en": "Assembles 3D models and exports them for full-colour 3D printing, in the browser or on Windows.",
+    "zh-Hant": "組合 3D 模型並匯出給全彩 3D 列印，瀏覽器與 Windows 版都能用。",
+    "ja": "3Dモデルを組み合わせ、フルカラー3Dプリント用に書き出します。ブラウザ版とWindows版。"
    },
    "image": "assets/tools/mixomesh-screen.webp",
    "url": "https://github.com/mixocreative/mixomesh"
@@ -494,9 +494,9 @@
     "zh-Hant": "3D 滑鼠遙控瀏覽工具"
    },
    "blurb": {
-    "en": "A small rechargeable Bluetooth cube with a six-axis motion sensor: turn it in your hand and the 3D model on screen turns with it. Firmware, web client and enclosure, designed together.",
-    "zh-Hant": "內建六軸動作感測器的小型充電式藍牙方塊：在手中轉動，螢幕上的 3D 模型就跟著轉。韌體、網頁端與外殼一起設計。",
-    "ja": "6軸モーションセンサーを内蔵した小さな充電式Bluetoothキューブ。手で回すと、画面の3Dモデルも一緒に回ります。ファームウェア、Webクライアント、筐体まで一体で設計。"
+    "en": "A small Bluetooth cube with a six-axis sensor: turn it, and the 3D model turns too.",
+    "zh-Hant": "內建六軸感測器的小型藍牙方塊：轉動它，螢幕上的 3D 模型就跟著轉。",
+    "ja": "6軸センサー内蔵の小さなBluetoothキューブ。回すと画面の3Dモデルも回ります。"
    },
    "image": "assets/tools/mixospatial-illustration.webp"
   },
@@ -511,9 +511,9 @@
     "zh-Hant": "彩色列印色準審查工具"
    },
    "blurb": {
-    "en": "Checks colour before you print: every swatch goes through a real CMYK ICC profile, with a round-trip colour-error check, and exports files that print and design software can read. For commercial print, screens and full-colour 3D printing.",
-    "zh-Hant": "列印前先確認色準：每個色票都經過真正的 CMYK ICC 色彩描述檔轉換，並檢查來回轉換的色差，匯出印刷與設計軟體讀得懂的檔案。適用於商業印刷、螢幕與全彩 3D 列印。",
-    "ja": "印刷前に色を確かめるツール。すべての色見本を実際のCMYK ICCプロファイルで変換して往復の色差を点検し、印刷・デザインソフトで読めるファイルを書き出します。商業印刷、画面、フルカラー3Dプリントに対応。"
+    "en": "Checks colour before you print: every swatch goes through a real CMYK profile and back.",
+    "zh-Hant": "列印前先確認色準：每個色票都經過真正的 CMYK 色彩描述檔來回轉換。",
+    "ja": "印刷前に色を確認。すべての色見本を実際のCMYKプロファイルで往復変換して検証します。"
    },
    "image": "assets/tools/mixoswatch-screen.webp",
    "url": "https://github.com/mixocreative/mixoswatch"
@@ -529,9 +529,9 @@
     "zh-Hant": "開發客戶引擎工具"
    },
    "blurb": {
-    "en": "Finds new business customers for Senmori: two AI agents research companies and write draft emails, and a person reads and sends every one.",
-    "zh-Hant": "為 Senmori 開發新的企業客戶：兩個 AI 代理負責研究公司、撰寫信件草稿，每一封都由真人確認後寄出。",
-    "ja": "Senmori の新規取引先開拓ツール。2つのAIエージェントが企業を調べてメールの下書きを作り、送信は必ず人が確認して行います。"
+    "en": "Finds new customers for Senmori: two AI agents research and draft, and a person sends.",
+    "zh-Hant": "為 Senmori 開發新客戶：兩個 AI 代理負責研究與擬稿，由人親自寄出。",
+    "ja": "Senmoriの新規顧客を探します。AIエージェント2体が調査と下書きを行い、送信は人が行います。"
    },
    "image": "assets/tools/senmori-leads-illustration.webp"
   },
@@ -543,9 +543,9 @@
     "ja": "MIXO Social Automator"
    },
    "blurb": {
-    "en": "Keyword auto-replies for Facebook, Instagram and Threads: when someone comments a keyword, it replies in public and sends them a message. Plain rules, no AI needed: it runs free on Cloudflare and is managed from its own dashboard. MCP is an extra, for anyone who wants an AI assistant to drive it.",
-    "zh-Hant": "Facebook、Instagram、Threads 的關鍵字自動回覆：有人在貼文留言關鍵字，就自動公開回覆並私訊。只靠簡單規則運作，完全不需要 AI；在 Cloudflare 上免費運行，用自己的儀表板管理。MCP 只是附加功能，給想讓 AI 助理代為操作的人使用。",
-    "ja": "Facebook・Instagram・Threads のキーワード自動返信。投稿にキーワードがコメントされると、公開返信とメッセージを自動で送ります。動くのはシンプルなルールだけで、AIは不要。Cloudflare 上で無料で動き、専用ダッシュボードで管理します。MCP は、AIアシスタントに操作させたい人のための追加機能です。"
+    "en": "Keyword auto-replies for Facebook, Instagram and Threads, run by plain rules with no AI needed.",
+    "zh-Hant": "Facebook、Instagram、Threads 的關鍵字自動回覆，只靠簡單規則運作，不需要 AI。",
+    "ja": "Facebook・Instagram・Threadsのキーワード自動返信。シンプルなルールで動き、AIは不要です。"
    },
    "image": "assets/tools/mixo-sns-illustration.webp"
   },
@@ -560,9 +560,9 @@
     "zh-Hant": "台灣電商金流架設工具"
    },
    "blurb": {
-    "en": "An AI skill that checks a Taiwan online shop’s payment and store-pickup set-up (NewebPay, ECPay, PAYUNi, TapPay) before launch, written for first-time builders.",
-    "zh-Hant": "在上線前檢查台灣網店金流與超商取貨設定（藍新、綠界、PAYUNi、TapPay）的 AI skill，用第一次架站的人也看得懂的話寫成。",
-    "ja": "台湾のネットショップの決済と店舗受け取りの設定（NewebPay、ECPay、PAYUNi、TapPay）を公開前に点検するAIスキル。初めて構築する人にも分かる言葉で書かれています。"
+    "en": "An AI skill that checks a Taiwan online shop's payment and store-pickup set-up before launch.",
+    "zh-Hant": "在上線前檢查台灣網店金流與超商取貨設定的 AI 技能。",
+    "ja": "台湾のネットショップの決済とコンビニ受け取りの設定を、公開前に点検するAIスキル。"
    },
    "image": "assets/tools/ecommerce-cia-illustration.webp",
    "url": "https://github.com/mixocreative/ecommerce-cia"
@@ -578,9 +578,9 @@
     "zh-Hant": "程式設計管理工具"
    },
    "blurb": {
-    "en": "An AI skill that checks how the parts of any software connect, to catch the failures nobody sees.",
-    "zh-Hant": "檢查任何軟體各部分之間如何串接、找出沒人注意到的故障的 AI skill。",
-    "ja": "あらゆるソフトウェアの部品のつながりを点検し、気づかれにくい不具合を見つけるAIスキル。"
+    "en": "An AI skill that checks how the parts of any software connect, to catch silent failures.",
+    "zh-Hant": "檢查任何軟體各部分如何串接、揪出無聲故障的 AI 技能。",
+    "ja": "ソフトウェアの各部のつながりを点検し、気づかれない不具合を見つけるAIスキル。"
    },
    "image": "assets/tools/cia-illustration.webp",
    "url": "https://github.com/mixocreative/cia"
@@ -596,9 +596,9 @@
     "zh-Hant": "AI 編程人類可讀性審查工具"
    },
    "blurb": {
-    "en": "An AI skill that keeps AI-written code readable for people: one job per module, comments that name the trap, docs that change with the code, and every screen and step findable by name.",
-    "zh-Hant": "讓 AI 寫的程式碼人也讀得懂的 AI skill：一個模組只做一件事、註解寫出陷阱、文件跟著程式一起更新，每個畫面與步驟都能用名字找到。",
-    "ja": "AIが書いたコードを人が読める状態に保つAIスキル。1モジュール1役割、落とし穴を書くコメント、コードと一緒に更新するドキュメント、すべての画面とステップを名前で探せる仕組み。"
+    "en": "An AI skill that keeps AI-written code readable, organised and easy for people to change.",
+    "zh-Hant": "讓 AI 寫的程式碼保持清楚、有條理，人也容易修改的 AI 技能。",
+    "ja": "AIが書いたコードを、人が読みやすく、整理され、直しやすい状態に保つAIスキル。"
    },
    "image": "assets/tools/human-code-illustration.webp",
    "url": "https://github.com/mixocreative/human-code"
@@ -611,9 +611,9 @@
     "ja": "Taiwan: Bold & Brave"
    },
    "blurb": {
-    "en": "A 3D ligature design of 台灣尚勇, open source.",
-    "zh-Hant": "「台灣尚勇」的 3D 合體字設計，開放原始碼。",
-    "ja": "「台灣尚勇」の3D合体文字デザイン。オープンソース。"
+    "en": "A 3D ligature of the words 台灣尚勇 (Taiwan: Bold & Brave), open source for anyone to print.",
+    "zh-Hant": "「台灣尚勇」四字的 3D 合體字設計，開源給所有人列印。",
+    "ja": "「台灣尚勇」の4文字を組み合わせた3D合字デザイン。オープンソースで誰でも印刷できます。"
    },
    "image": "assets/tools/twsy-front.webp",
    "url": "https://github.com/mixocreative/twsy"

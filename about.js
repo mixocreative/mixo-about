@@ -153,7 +153,11 @@ a { color: var(--accent); text-underline-offset: 3px; }
   .hero-wordmarks img:first-child { height: 30px; }
   .hero-wordmarks img:last-child { height: 22px; }
   .cards, .strength-grid { grid-template-columns: 1fr; }
-  .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  /* Phones: one project per row, picture left, so the text keeps a readable line length. */
+  .project-list { grid-template-columns: 1fr; gap: 16px; }
+  .project-list li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 2px 12px; align-content: start; }
+  .project-list li > :not(.project-shot) { grid-column: 2; }
+  .project-shot { grid-row: 1 / span 3; margin: 0; }
   .profile { grid-template-columns: 76px minmax(0, 1fr); }
   .profile .portrait { width: 76px; height: 76px; }
   .profile .signature { width: 76px; }
